@@ -24,14 +24,20 @@ export function Menu({ open, onClose }: MenuProps) {
           <Link to="/" onClick={onClose}>
             Inicio
           </Link>
-          <Link to="/comprar" onClick={onClose}>
-            Comprar entradas
+          <Link to="/#visita" onClick={onClose}>
+            Visita
+          </Link>
+          <Link to="/login" onClick={onClose}>
+            Miembros
           </Link>
           <Link to="/#exposiciones" onClick={onClose}>
-            Exposiciones
+            Explorá el museo
           </Link>
           <Link to="/#eventos" onClick={onClose}>
             Eventos
+          </Link>
+          <Link to="/comprar" onClick={onClose}>
+            Comprar entradas
           </Link>
           {user ? (
             <button
