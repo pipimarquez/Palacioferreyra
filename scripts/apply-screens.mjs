@@ -132,8 +132,8 @@ const mains = {
   "seleccion-membresia.html": `<main class="page split">
         <div class="split__form">
           <p class="crumbs"><a href="index.html">Inicio</a> · Registro</p>
-          <p class="steps"><span class="is-done">Datos personales</span><span class="is-done">Seleccionar membresía</span><span>Pago</span></p>
-          <h1>Seleccionar membresía</h1>
+          <h1>Sé parte del museo</h1>
+          <p class="member-lead">Acompañá al Palacio Ferreyra durante todo el año: las exposiciones, las actividades y el cuidado de esta casa. Elegí la membresía con la que querés sumarte.</p>
           <a class="member-option" href="pago-membresia.html"><span><strong>Amigo del palacio</strong><br>Ideal para un miembro. $85.000 por año</span></a>
           <a class="member-option" href="pago-membresia.html"><span><strong>Familia del palacio</strong><br>Ideal para familias. $85.000 por año</span></a>
           <a class="member-option" href="pago-membresia.html"><span><strong>Círculo Ferreyra</strong><br>Para investigadores, artistas, curadores y mecenas.</span></a>

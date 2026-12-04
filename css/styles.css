@@ -1746,6 +1746,12 @@ a.web-card:focus-visible {
 }
 
 .result,
+.member-lead {
+  margin: 0 0 28px;
+  max-width: 42ch;
+  line-height: 1.45;
+}
+
 .member-option {
   display: flex;
   gap: 16px;
