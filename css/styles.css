@@ -1551,6 +1551,120 @@ a.web-card:focus-visible {
   max-width: 62ch;
 }
 
+.arrive {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 40px 0 72px;
+}
+
+.arrive__head h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+}
+
+.arrive__head p:last-child {
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.arrive__layout {
+  display: grid;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.arrive h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.arrive-door {
+  padding: 20px;
+  border: 2px solid #111;
+}
+
+.arrive-door h3,
+.arrive-grid h3,
+.arrive-contact h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.arrive-door p,
+.arrive-grid p,
+.arrive-contact p {
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+.arrive-door a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.arrive__map iframe {
+  width: 100%;
+  height: 360px;
+  border: 2px solid #111;
+}
+
+.arrive__map .btn {
+  margin-top: 16px;
+}
+
+.arrive__transport {
+  margin-top: 48px;
+}
+
+.arrive-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.arrive-grid section,
+.arrive-contact {
+  padding: 20px;
+  border: 2px solid #111;
+}
+
+.arrive-contact {
+  margin-top: 16px;
+}
+
+.arrive-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.arrive-lines span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 8px;
+  border: 2px solid #111;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (min-width: 860px) {
+  .arrive__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .arrive-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .interior .btn {
   margin-top: 24px;
 }
