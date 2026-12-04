@@ -25,4 +25,4 @@ Páginas:
 
 ## Demo de login
 
-Cualquier correo válido y una contraseña con mayúscula, minúscula y número (por ejemplo `Museo123`). Para forzar un error usá `error@demo.com`.
+Usuario de mentira: `prueba@prueba.com` con contraseña `preba`.
