@@ -180,21 +180,21 @@ if (loginForm) {
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const typedEmail = email.value.trim().toLowerCase();
+    const typedPassword = password.value.trim();
     const fakeAccounts = {
       "prueba@prueba.com": { password: "preba", name: "Prueba" },
       "prueba2@prueba.com": { password: "prueba", name: "Prueba 2" },
     };
     const account = fakeAccounts[typedEmail];
-    const fakeUser = account && password.value === account.password;
+    const fakeUser = Boolean(account && typedPassword === account.password);
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typedEmail);
-    const passwordOk =
-      fakeUser || (/[a-z]/.test(password.value) && /[A-Z]/.test(password.value) && /\d/.test(password.value));
-    const forcedError = typedEmail === "error@demo.com" || (account && !fakeUser);
-    email.closest(".field__control")?.classList.toggle("field__control--error", !emailOk || forcedError);
-    password.closest(".field__control")?.classList.toggle("field__control--error", !passwordOk || forcedError);
-    if (hint) hint.hidden = passwordOk || password.value.length === 0;
-    if (alert) alert.hidden = emailOk && passwordOk && !forcedError;
-    if (!emailOk || !passwordOk || forcedError) return;
+    const passwordOk = fakeUser || (!account && /[a-z]/.test(typedPassword) && /[A-Z]/.test(typedPassword) && /\d/.test(typedPassword));
+    const rejected = !emailOk || !passwordOk || typedEmail === "error@demo.com";
+    email.closest(".field__control")?.classList.toggle("field__control--error", !emailOk);
+    password.closest(".field__control")?.classList.toggle("field__control--error", !passwordOk);
+    if (hint) hint.hidden = Boolean(account) || passwordOk || typedPassword.length === 0;
+    if (alert) alert.hidden = !rejected;
+    if (rejected) return;
     localStorage.setItem(
       USER_KEY,
       JSON.stringify(fakeUser ? { email: typedEmail, name: account.name } : { email: email.value.trim() }),
