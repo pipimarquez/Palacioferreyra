@@ -19,7 +19,6 @@ const groups = [
       ["hazte-miembro.html", "Hazte miembro"],
       ["registro.html", "Registro"],
       ["login.html", "Login"],
-      ["contrasena.html", "Contraseña"],
       ["seleccion-membresia.html", "Selección de membresía"],
     ],
   },
