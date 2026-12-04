@@ -116,14 +116,18 @@
           <div data-account></div>
         </nav>
       </aside>
-      <main class="page">
-        <article class="interior">
-          <p class="interior__kicker">Ticket</p>
-          <h1>Ticket</h1>
-          <p>Elegí la fecha, el tipo de entrada y el medio de pago. No se procesa ningún cobro.</p>
-          <a class="btn btn--dark" href="fecha.html">Elegir fecha</a>
-        </article>
-        <footer class="site-footer">
+      <main class="page split ticket-page" data-checkout>
+        <div class="split__form">
+          <p class="crumbs"><a href="index.html">Inicio</a> · Ticket</p>
+          <p class="steps"><span class="is-done">Fecha</span><span>Tipo</span><span>Pago</span></p>
+          <h1>Elegí la fecha</h1>
+          <p class="ticket-note">El museo cierra los lunes. Tocá un día para reservar.</p>
+          <div data-calendar></div>
+          <a class="btn btn--dark" data-next href="tipo.html">Continuar</a>
+        </div>
+        <div class="split__panel" aria-hidden="true"><div class="lofi-shape"></div></div>
+      </main>
+      <footer class="site-footer">
         <div class="site-footer__top">
           <div class="site-footer__identity">
             <img src="assets/web/logo.svg" alt="" />
@@ -167,7 +171,6 @@
           </span>
         </div>
       </footer>
-      </main>
     </div>
     <script src="js/site.js?v=4"></script>
   </body>
