@@ -1555,54 +1555,74 @@ a.web-card:focus-visible {
   margin-top: 16px;
 }
 
-.page-block {
-  padding-bottom: 80px;
-}
-
-.page-block .web-section__head h1 {
-  margin: 0;
-  font-size: clamp(32px, 4vw, 40px);
+.visit-page h1 {
+  margin: 56px 0 40px;
+  font-size: clamp(40px, 5vw, 64px);
   line-height: 1;
   font-weight: 700;
 }
 
-.home-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
+.visit-hero {
+  display: block;
+  width: min(1224px, calc(100% - 32px));
+  height: min(52vw, 520px);
+  margin: 0 auto;
+  object-fit: cover;
 }
 
-.home-grid h2 {
-  margin: 0 0 12px;
-  font-size: 24px;
-  line-height: 1.1;
+.malba-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 48px;
+  padding: 64px 0;
+  border-top: 1px solid #000;
+}
+
+.malba-row h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.05;
   font-weight: 700;
 }
 
-.home-grid p {
-  margin: 0 0 16px;
-  font-size: 16px;
-  line-height: 24px;
+.malba-row h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
 }
 
-.home-grid a:not(.btn) {
+.malba-row p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.malba-row a:not(.btn) {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.home-grid__span iframe {
+.malba-span iframe {
   display: block;
   width: 100%;
-  height: 420px;
+  height: 460px;
+  margin-bottom: 32px;
   border: 0;
   background: var(--color-marca-10);
+}
+
+.malba-days,
+.malba-split {
+  display: grid;
+  gap: 28px 48px;
 }
 
 .line-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0 0 12px;
 }
 
 .line-pills span {
@@ -1618,12 +1638,22 @@ a.web-card:focus-visible {
 }
 
 @media (min-width: 960px) {
-  .home-grid {
+  .malba-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
   }
 
-  .home-grid__span {
-    grid-column: 1 / -1;
+  .malba-span,
+  .malba-days {
+    grid-column: 2 / -1;
+  }
+
+  .malba-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .malba-split {
+    grid-template-columns: 1fr 1fr;
   }
 }
 

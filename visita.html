@@ -24,7 +24,6 @@
               <button type="button" class="nav-label" data-nav-toggle aria-expanded="false">Visita</button><button type="button" class="nav-chevron" data-nav-toggle aria-label="Abrir Visita"><img src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
               <div class="nav-dropdown" hidden>
                 <a href="visita.html">Planificá tu visita</a>
-                <a href="ubicacion.html">Ubicación</a>
                 <a href="tour-gratis.html">Tour gratis</a>
                 <a href="mapa-museo.html">Mapa del museo</a>
                 <a href="accesibilidad.html">Accesibilidad en el museo</a>
@@ -89,7 +88,6 @@
             <button type="button" class="menu-group__toggle" aria-expanded="false">Visita<img class="menu-group__chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
             <div class="menu-group__panel" hidden>
               <a href="visita.html">Planificá tu visita</a>
-              <a href="ubicacion.html">Ubicación</a>
               <a href="tour-gratis.html">Tour gratis</a>
               <a href="mapa-museo.html">Mapa del museo</a>
               <a href="accesibilidad.html">Accesibilidad en el museo</a>
@@ -132,25 +130,87 @@
         </nav>
       </aside>
       <main class="page">
-        <div class="web-wrap page-block">
-          <div class="web-section__head">
-            <h1>Planificá tu visita</h1>
-          </div>
-          <div class="home-grid">
-            <section>
-              <h2>Horario</h2>
-              <p>Martes a domingo de 10:00 a 17:30.</p>
-            </section>
-            <section>
-              <h2>Entrada</h2>
-              <p>General $5.000. Los miércoles, sin cargo.</p>
-            </section>
-            <section>
-              <h2>Dónde</h2>
-              <p>Av. Hipólito Yrigoyen 511, Nueva Córdoba.</p>
-              <a class="btn btn--dark" href="ubicacion.html">Ver ubicación</a>
-            </section>
-          </div>
+        <div class="web-wrap visit-page">
+          <h1>Planificá tu visita</h1>
+        </div>
+        <img class="visit-hero" src="assets/web/hero.png" alt="Fachada del Palacio Ferreyra" />
+        <div class="web-wrap">
+          <section class="malba-row">
+            <h2>Ubicación</h2>
+            <div>
+              <p><strong>Palacio Ferreyra</strong><br />Av. Hipólito Yrigoyen 511<br />Nueva Córdoba<br />Córdoba, Argentina</p>
+              <p><a href="tel:+543514343636">(351) 434-3636</a></p>
+              <a class="btn" href="#llegar">Cómo llegar</a>
+            </div>
+            <div>
+              <p>En Nueva Córdoba, cerca del Paseo del Buen Pastor y de la Plaza España.</p>
+            </div>
+          </section>
+
+          <section class="malba-row">
+            <h2>Entradas</h2>
+            <div>
+              <p><strong>Público general</strong><br />$5.000</p>
+              <p><strong>Miércoles</strong><br />Sin cargo</p>
+              <p>La entrada incluye la colección y las exposiciones temporarias.</p>
+              <a class="btn btn--dark" href="ticket.html">Comprar entrada</a>
+            </div>
+          </section>
+
+          <section class="malba-row">
+            <h2>Días y horarios</h2>
+            <div class="malba-days">
+              <p><strong>Lunes</strong><br />Cerrado</p>
+              <p><strong>Martes</strong><br />10:00 a 17:30</p>
+              <p><strong>Miércoles</strong><br />10:00 a 17:30</p>
+              <p><strong>Jueves</strong><br />10:00 a 17:30</p>
+              <p><strong>Viernes</strong><br />10:00 a 17:30</p>
+              <p><strong>Sábado</strong><br />10:00 a 17:30</p>
+              <p><strong>Domingo y feriados</strong><br />10:00 a 17:30</p>
+            </div>
+          </section>
+
+          <section class="malba-row" id="llegar">
+            <h2>Cómo llegar</h2>
+            <div class="malba-span">
+              <iframe
+                title="Mapa del Palacio Ferreyra en Av. Hipólito Yrigoyen 511"
+                width="1200"
+                height="460"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-64.1908%2C-31.4288%2C-64.1806%2C-31.4206&amp;layer=mapnik&amp;marker=-31.4247%2C-64.1857"
+                loading="lazy"
+              ></iframe>
+              <p>El museo está en Nueva Córdoba y se llega a pie, en colectivo o en trolebús.</p>
+              <div class="malba-split">
+                <div>
+                  <h3>Colectivo</h3>
+                  <p class="line-pills" aria-label="Líneas de colectivo"><span>21</span><span>23</span><span>34</span><span>45</span><span>52</span></p>
+                  <p>Parada en Av. Hipólito Yrigoyen, entre Dámaso Larrañaga e Ituzaingó, a un minuto a pie.</p>
+                </div>
+                <div>
+                  <h3>Trolebús</h3>
+                  <p class="line-pills" aria-label="Líneas de trolebús"><span>A</span><span>C</span></p>
+                  <p>Parada en Av. Vélez Sarsfield y Laprida, a unos tres minutos caminando.</p>
+                </div>
+                <div>
+                  <h3>Desde la terminal</h3>
+                  <p>Desde la Terminal de Ómnibus se llega en colectivo hasta Nueva Córdoba, o en taxi. El museo está al sur del centro.</p>
+                </div>
+                <div>
+                  <h3>Desde el aeropuerto</h3>
+                  <p>Desde el Aeropuerto Internacional Ingeniero Ambrosio Taravella, taxi o remís hasta Av. Hipólito Yrigoyen 511. El viaje suele llevar entre 30 y 40 minutos.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="malba-row">
+            <h2>Accesibilidad</h2>
+            <div>
+              <p>El acceso principal tiene rampa. Hay baño adaptado en planta baja y asientos en las salas.</p>
+              <a href="accesibilidad.html">Accesibilidad en el museo</a>
+            </div>
+          </section>
         </div>
         <footer class="site-footer">
         <div class="site-footer__top">

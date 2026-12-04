@@ -6,7 +6,6 @@ const groups = [
     href: "visita.html",
     items: [
       ["visita.html", "Planificá tu visita"],
-      ["ubicacion.html", "Ubicación"],
       ["tour-gratis.html", "Tour gratis"],
       ["mapa-museo.html", "Mapa del museo"],
       ["accesibilidad.html", "Accesibilidad en el museo"],
@@ -143,8 +142,7 @@ function shell({ title, description, main, banner = "" }) {
 }
 
 const pages = [
-  ["visita.html", "Visita", "Planificá tu visita", "Martes a domingo de 10:00 a 17:30. Entrada general $5.000. Los miércoles la entrada es gratuita. Av. Hipólito Yrigoyen 511, Nueva Córdoba.", "ubicacion.html", "Ver ubicación"],
-  ["ubicacion.html", "Visita", "Ubicación", "El museo está en Av. Hipólito Yrigoyen 511, Nueva Córdoba, Córdoba, Argentina. Se llega en colectivo por el centro y hay bicicleteros sobre la avenida.", "mapa-museo.html", "Ver el mapa"],
+  ["visita.html", "Visita", "Planificá tu visita", "Martes a domingo de 10:00 a 17:30. Entrada general $5.000. Los miércoles la entrada es gratuita. Av. Hipólito Yrigoyen 511, Nueva Córdoba.", "ticket.html", "Comprar entrada"],
   ["tour-gratis.html", "Visita", "Tour gratis", "Los miércoles la entrada es gratuita e incluye una recorrida por la colección permanente, sujeta a aforo.", "visita.html", "Horarios"],
   ["mapa-museo.html", "Visita", "Mapa del museo", "Planta baja: hall, boletería y salas de la colección. Primer piso: exposiciones temporarias y auditorio.", "accesibilidad.html", "Accesibilidad"],
   ["accesibilidad.html", "Visita", "Accesibilidad en el museo", "El acceso principal tiene rampa. Hay baño adaptado en planta baja y asientos en las salas. Escribí antes de tu visita si necesitás otro apoyo.", "contacto.html", "Escribir al museo"],
