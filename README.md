@@ -2,7 +2,9 @@
 
 Sitio del **Museo Superior de Arte Evita — Palacio Ferreyra** (TFI). App Vite con React, armada desde el archivo de Figma [museo--palacio-ferreyra](https://www.figma.com/design/UmFY2mB6Vxsm3JmxoAjU6X/museo--palacio-ferreyra): home, login de mentira y compra de entradas en 4 pasos. No hay pagos reales; el estado queda en `localStorage`.
 
-Versión online: [pipimarquez.github.io/Palacioferreyra](https://pipimarquez.github.io/Palacioferreyra/)
+Versión online: [palacio-ferreyra.vercel.app](https://palacio-ferreyra.vercel.app/)
+
+El código está en GitHub. Para verlo también en `github.io` hay que activar Pages en [Settings → Pages](https://github.com/pipimarquez/Palacioferreyra/settings/pages) y elegir **GitHub Actions** como fuente.
 
 ## Cómo correrlo
 
