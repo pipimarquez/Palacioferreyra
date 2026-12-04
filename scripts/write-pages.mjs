@@ -60,9 +60,9 @@ const nav = `<nav class="site-nav" aria-label="Secciones">
             ${groups
               .map(
                 (group) => `<div class="nav-item">
-              <button type="button" class="nav-trigger" data-nav-toggle aria-expanded="false">
-                ${group.label}
-                ${chevron.replace("<img ", '<img class="nav-chevron" ')}
+              <button type="button" class="nav-label" data-nav-toggle aria-expanded="false">${group.label}</button>
+              <button type="button" class="nav-chevron" data-nav-toggle aria-label="Abrir ${group.label}">
+                ${chevron}
               </button>
               <div class="nav-dropdown" hidden>
                 ${group.items.map(([href, label]) => `<a href="${href}">${label}</a>`).join("\n                ")}
@@ -91,7 +91,7 @@ const mobileNav = `<nav>
               (group) => `<div class="menu-group">
             <button type="button" class="menu-group__toggle" aria-expanded="false">
               ${group.label}
-              <img class="nav-chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" />
+              <img class="menu-group__chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" />
             </button>
             <div class="menu-group__panel" hidden>
               ${group.items.map(([href, label]) => `<a href="${href}">${label}</a>`).join("\n              ")}
