@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { asset } from "../lib/asset";
 
 const socials = [
   { href: "#", src: "/assets/social-fb.svg", label: "Facebook" },
@@ -22,7 +23,7 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
-      <img className="site-footer__logo" src="/assets/logo.svg" alt="" />
+      <img className="site-footer__logo" src={asset("/assets/logo.svg")} alt="" />
       <p className="site-footer__info">
         Av. Hipólito Yrigoyen 511, Córdoba Argentina. Martes a domingos y feriados: de 10:00 a
         17:30 h. Entrada gratis los miércoles.
@@ -45,7 +46,7 @@ export function Footer() {
       <div className="socials">
         {socials.map((s) => (
           <a key={s.label} href={s.href} aria-label={s.label}>
-            <img src={s.src} alt="" />
+            <img src={asset(s.src)} alt="" />
           </a>
         ))}
       </div>

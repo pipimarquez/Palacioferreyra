@@ -1,3 +1,5 @@
+import { asset } from "../lib/asset";
+
 const STEPS = ["Fecha", "Cantidad", "Datos", "Pagar"] as const;
 
 type StepperProps = {
@@ -23,7 +25,7 @@ export function Stepper({ current }: StepperProps) {
                 }`}
                 aria-current={active ? "step" : undefined}
               >
-                {done ? <img src="/assets/check.svg" alt="" width={16} height={16} /> : step}
+                {done ? <img src={asset("/assets/check.svg")} alt="" width={16} height={16} /> : step}
               </div>
               <span className={`stepper__label${!done && !active ? " stepper__label--todo" : ""}`}>
                 {label}

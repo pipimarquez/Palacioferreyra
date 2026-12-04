@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { isValidEmail, isValidPassword, setUser } from "../lib/auth";
+import { asset } from "../lib/asset";
 
 export function Login() {
   const navigate = useNavigate();
@@ -56,7 +57,7 @@ export function Login() {
           <div
             className={`field__control${passwordHint || authError ? " field__control--error" : ""}`}
           >
-            <img src="/assets/lock.svg" alt="" width={16} height={16} />
+            <img src={asset("/assets/lock.svg")} alt="" width={16} height={16} />
             <input
               type={showPassword ? "text" : "password"}
               value={password}
@@ -70,7 +71,7 @@ export function Login() {
               aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
               onClick={() => setShowPassword((v) => !v)}
             >
-              <img src="/assets/visibility.svg" alt="" width={16} height={16} />
+              <img src={asset("/assets/visibility.svg")} alt="" width={16} height={16} />
             </button>
           </div>
           {passwordHint && (

@@ -55,7 +55,7 @@ export function Confirmacion() {
           type="button"
           onClick={() => {
             clearDraft();
-            window.location.href = "/comprar";
+            window.location.href = `${import.meta.env.BASE_URL}comprar`;
           }}
         >
           Nueva compra

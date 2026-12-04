@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Footer } from "../components/Footer";
+import { asset } from "../lib/asset";
 
 export function Home() {
   return (
@@ -8,7 +9,7 @@ export function Home() {
         <h1>Bienvenido al Museo superior de Arte Evita Palacio Ferreyra</h1>
         <div className="hero__media">
           <img
-            src="/assets/hero.png"
+            src={asset("/assets/hero.png")}
             alt="Fachada del Palacio Ferreyra con una escultura contemporánea en el jardín"
           />
         </div>
@@ -26,12 +27,12 @@ export function Home() {
         <div className="section__head">
           <h2>Exposiciones</h2>
           <a href="#exposiciones">
-            Todas <img src="/assets/arrow-right.svg" alt="" width={16} height={16} />
+            Todas <img src={asset("/assets/arrow-right.svg")} alt="" width={16} height={16} />
           </a>
         </div>
         <article className="card">
           <div className="card__media">
-            <img src="/assets/expo-oficio.png" alt="Obra de la exposición El oficio de la belleza" />
+            <img src={asset("/assets/expo-oficio.png")} alt="Obra de la exposición El oficio de la belleza" />
           </div>
           <div className="card__meta">
             <span>16. March 2022</span>
@@ -45,12 +46,12 @@ export function Home() {
         <div className="section__head">
           <h2>Eventos</h2>
           <a href="#eventos">
-            Todas <img src="/assets/arrow-right.svg" alt="" width={16} height={16} />
+            Todas <img src={asset("/assets/arrow-right.svg")} alt="" width={16} height={16} />
           </a>
         </div>
         <article className="card">
           <div className="card__media">
-            <img src="/assets/evento-sombra.png" alt="Escultura geométrica roja" />
+            <img src={asset("/assets/evento-sombra.png")} alt="Escultura geométrica roja" />
           </div>
           <div className="card__meta">
             <span>18. March 2022</span>
@@ -70,20 +71,20 @@ export function Home() {
             </Link>
           </div>
         </div>
-        <img src="/assets/miembro.png" alt="Visitante mirando una maqueta iluminada del palacio" />
+        <img src={asset("/assets/miembro.png")} alt="Visitante mirando una maqueta iluminada del palacio" />
       </section>
 
       <section className="section">
         <div className="section__head">
           <h2>Eventos</h2>
           <a href="#eventos">
-            Todas <img src="/assets/arrow-right.svg" alt="" width={16} height={16} />
+            Todas <img src={asset("/assets/arrow-right.svg")} alt="" width={16} height={16} />
           </a>
         </div>
         <article className="card">
           <div className="card__media">
-            <img src="/assets/bordamos.jpg" alt="Retrato promocional de Bordamos" />
-            <img className="card__play" src="/assets/play.svg" alt="" />
+            <img src={asset("/assets/bordamos.jpg")} alt="Retrato promocional de Bordamos" />
+            <img className="card__play" src={asset("/assets/play.svg")} alt="" />
           </div>
           <div className="card__meta">
             <span>16. March 2022</span>
