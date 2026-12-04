@@ -39,10 +39,29 @@ function saveDraft(draft) {
   localStorage.setItem(PURCHASE_KEY, JSON.stringify(draft));
 }
 
+const PRICES = {
+  general: 5000,
+  reduced: 2500,
+  free: 0,
+  menores: 0,
+  estudiantes: 0,
+  jubilados: 0,
+  discapacidad: 0,
+  familiar: 10000,
+  combinada: 8000,
+  educativo: 0,
+};
+
 function totalFor(draft) {
+  if (draft.lines && Object.keys(draft.lines).length) {
+    return Object.entries(draft.lines).reduce(
+      (sum, [key, qty]) => sum + (PRICES[key] || 0) * Number(qty || 0),
+      0,
+    );
+  }
   if (draft.ticketType === "free") return 0;
-  const unit = draft.ticketType === "reduced" ? 2500 : 5000;
-  return unit * draft.quantity;
+  const unit = PRICES[draft.ticketType] || 5000;
+  return unit * (Number(draft.quantity) || 1);
 }
 
 function isoDate(date) {
@@ -251,8 +270,56 @@ if (checkout) {
     });
   });
 
+  const calendar = checkout.querySelector("[data-calendar]");
+  if (calendar) {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const name = now.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+    const first = new Date(year, month, 1).getDay();
+    const days = new Date(year, month + 1, 0).getDate();
+    const offset = (first + 6) % 7;
+    let cells = "";
+    for (let i = 0; i < offset; i += 1) cells += `<span></span>`;
+    for (let day = 1; day <= days; day += 1) {
+      const date = new Date(year, month, day);
+      const iso = isoDate(date);
+      const closed = date.getDay() === 1;
+      cells += `<button type="button" class="cal__day${draft.date === iso ? " is-selected" : ""}" data-date="${iso}" ${closed ? "disabled" : ""}>${day}</button>`;
+    }
+    calendar.innerHTML = `<div class="cal"><p class="cal__title">${name}</p><div class="cal__grid"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>${cells}</div></div>`;
+    calendar.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-date]");
+      if (!button || button.disabled) return;
+      draft.date = button.dataset.date;
+      saveDraft(draft);
+      calendar.querySelectorAll("[data-date]").forEach((item) => {
+        item.classList.toggle("is-selected", item.dataset.date === draft.date);
+      });
+    });
+  }
+
+  draft.lines = draft.lines || {};
+  checkout.querySelectorAll("[data-count]").forEach((label) => {
+    label.textContent = String(draft.lines[label.dataset.count] || 0);
+  });
+  checkout.querySelectorAll("[data-line-plus], [data-line-minus]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const key = button.dataset.linePlus || button.dataset.lineMinus;
+      draft.lines = draft.lines || {};
+      const current = Number(draft.lines[key] || 0);
+      draft.lines[key] = button.dataset.linePlus ? Math.min(10, current + 1) : Math.max(0, current - 1);
+      draft.ticketType = key;
+      draft.quantity = draft.lines[key];
+      saveDraft(draft);
+      const label = checkout.querySelector(`[data-count="${key}"]`);
+      if (label) label.textContent = String(draft.lines[key]);
+      paint();
+    });
+  });
+
   checkout.querySelector("[data-next]")?.addEventListener("click", (event) => {
-    if (dateGrid && !draft.date) {
+    if ((dateGrid || calendar) && !draft.date) {
       event.preventDefault();
       return;
     }
@@ -261,6 +328,39 @@ if (checkout) {
 
   paint();
 }
+
+const searchPage = document.querySelector("[data-search]");
+if (searchPage) {
+  const catalog = [
+    ["Alejandro", "Descripción sobre la colección", "detalle-exposicion.html"],
+    ["Cine en el museo", "Descripción sobre la colección", "evento.html"],
+    ["El oficio de la belleza", "Exposición temporaria", "detalle-exposicion.html"],
+    ["Bordamos", "Cine en el palacio", "evento.html"],
+    ["Colección permanente", "Arte argentino en el palacio", "coleccion.html"],
+  ];
+  const input = searchPage.querySelector("input");
+  const out = searchPage.querySelector("[data-search-out]");
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    const list = q ? catalog.filter(([title]) => title.toLowerCase().includes(q)) : catalog.slice(0, 2);
+    if (q && list.length === 0) {
+      out.innerHTML = `<p class="search-empty">Parece que no tenemos nada<br>con ese nombre</p>`;
+      return;
+    }
+    out.innerHTML = list
+      .map(
+        ([title, text, href]) => `<a class="result" href="${href}"><span class="thumb"></span><span><strong>${title}</strong><br>${text}</span></a>`,
+      )
+      .join("");
+  }
+  render(input.value);
+  input.addEventListener("input", () => render(input.value));
+}
+
+document.querySelector("[data-recover]")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  window.location.href = "nueva-contrasena.html";
+});
 
 const confirmation = document.querySelector("[data-confirmation]");
 if (confirmation) {
@@ -271,7 +371,13 @@ if (confirmation) {
   confirmation.querySelector("[data-email]").textContent = draft.email || "tu correo";
   confirmation.querySelector("[data-code]").textContent = code;
   confirmation.querySelector("[data-date]").textContent = draft.date || "—";
-  confirmation.querySelector("[data-tickets]").textContent = `${draft.quantity} · ${draft.ticketType}`;
+  const lines = draft.lines
+    ? Object.entries(draft.lines)
+        .filter(([, qty]) => Number(qty) > 0)
+        .map(([key, qty]) => `${qty} ${key}`)
+        .join(", ")
+    : "";
+  confirmation.querySelector("[data-tickets]").textContent = lines || `${draft.quantity} · ${draft.ticketType}`;
   confirmation.querySelector("[data-amount]").textContent = money(totalFor(draft));
   confirmation.querySelector("[data-method]").textContent = method;
   confirmation.querySelector("[data-reset]")?.addEventListener("click", () => {
