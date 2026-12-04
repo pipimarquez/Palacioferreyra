@@ -1,0 +1,52 @@
+:root {
+  /* Foundation — from Figma museo--palacio-ferreyra */
+  --color-acento: #b50a0a;
+  --color-acento-50: #a30909;
+  --color-marca: #0c1a1e;
+  --color-marca-10: #e9edee;
+  --color-bg: #ffffff;
+  --color-footer: #cfc6b8;
+  --color-celeste: #c9d8ec;
+  --color-error: #bf403b;
+  --color-error-bg: #f8e7e7;
+  --color-error-dark: #6d0606;
+  --color-border-disabled: #928f89;
+  --color-text: #0c1a1e;
+  --color-link: #214b56;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  --font-sans: "Raleway", sans-serif;
+  --font-serif: "Libre Baskerville", "Hoefler Text", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --size-heading-1: 40px;
+  --size-heading-2: 32px;
+  --size-heading-4: 24px;
+  --size-body-lg: 18px;
+  --size-body-md: 16px;
+  --size-body-sm: 14px;
+  --size-label-lg: 16px;
+  --size-label-md: 14px;
+  --size-label-sm: 12px;
+  --line-body: 18px;
+  --line-body-lg: 24px;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+  --space-2xl: 72px;
+
+  --border-simple: 2px;
+  --border-md: 3px;
+  --control-h: 40px;
+  --radius: 0;
+  --shadow-md: 6px 6px 0 #000;
+  --page-max: 402px;
+  --content-pad: 16px;
+  --shell-max: 1280px;
+  --content-max: 1120px;
+}

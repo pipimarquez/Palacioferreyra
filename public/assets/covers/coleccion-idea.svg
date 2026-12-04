@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img">
+  <rect width="800" height="800" fill="#2f2414"/>
+  <rect x="120" y="180" width="160" height="220" fill="#cfc6b8"/>
+  <rect x="320" y="240" width="160" height="220" fill="#b50a0a"/>
+  <rect x="520" y="160" width="160" height="220" fill="#c9d8ec"/>
+  <rect x="220" y="460" width="360" height="160" fill="#0c1a1e"/>
+  <text x="400" y="555" text-anchor="middle" fill="#e9edee" font-family="Raleway, sans-serif" font-size="28" font-weight="700">COLECCIÓN</text>
+</svg>
