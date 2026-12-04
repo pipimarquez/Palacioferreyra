@@ -1372,25 +1372,31 @@ p {
   gap: 2px;
 }
 
-.nav-chevron {
+.nav-trigger {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
+  gap: 6px;
+  padding: 8px 0;
   border: 0;
   background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.nav-chevron img {
+.nav-trigger:hover {
+  color: var(--color-acento);
+}
+
+.nav-chevron {
   width: 10px;
   height: 6px;
   transition: transform 160ms ease;
 }
 
-.nav-item.is-open .nav-chevron img {
+.nav-item.is-open .nav-chevron {
   transform: rotate(180deg);
 }
 

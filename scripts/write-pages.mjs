@@ -60,9 +60,9 @@ const nav = `<nav class="site-nav" aria-label="Secciones">
             ${groups
               .map(
                 (group) => `<div class="nav-item">
-              <a href="${group.href}">${group.label}</a>
-              <button type="button" class="nav-chevron" data-nav-toggle aria-expanded="false" aria-label="Abrir páginas de ${group.label}">
-                ${chevron}
+              <button type="button" class="nav-trigger" data-nav-toggle aria-expanded="false">
+                ${group.label}
+                ${chevron.replace("<img ", '<img class="nav-chevron" ')}
               </button>
               <div class="nav-dropdown" hidden>
                 ${group.items.map(([href, label]) => `<a href="${href}">${label}</a>`).join("\n                ")}
