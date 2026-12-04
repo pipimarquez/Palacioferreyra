@@ -88,8 +88,15 @@ const mobileNav = `<nav>
           <a href="index.html">Inicio</a>
           ${groups
             .map(
-              (group) => `<p>${group.label}</p>
-          ${group.items.map(([href, label]) => `<a href="${href}">${label}</a>`).join("\n          ")}`,
+              (group) => `<div class="menu-group">
+            <button type="button" class="menu-group__toggle" aria-expanded="false">
+              ${group.label}
+              <img class="nav-chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" />
+            </button>
+            <div class="menu-group__panel" hidden>
+              ${group.items.map(([href, label]) => `<a href="${href}">${label}</a>`).join("\n              ")}
+            </div>
+          </div>`,
             )
             .join("\n          ")}
           <a href="ticket.html">Ticket</a>

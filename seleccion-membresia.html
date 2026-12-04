@@ -85,35 +85,50 @@
         <button type="button" class="icon-btn" aria-label="Cerrar menú" data-close-menu>✕</button>
         <nav>
           <a href="index.html">Inicio</a>
-          <p>Visita</p>
-          <a href="visita.html">Planificá tu visita</a>
-          <a href="ubicacion.html">Ubicación</a>
-          <a href="tour-gratis.html">Tour gratis</a>
-          <a href="mapa-museo.html">Mapa del museo</a>
-          <a href="accesibilidad.html">Accesibilidad en el museo</a>
-          <p>Miembros</p>
-          <a href="hazte-miembro.html">Hazte miembro</a>
-          <a href="registro.html">Registro</a>
-          <a href="login.html">Login</a>
-          <a href="contrasena.html">Contraseña</a>
-          <a href="seleccion-membresia.html">Selección de membresía</a>
-          <p>Explorá el museo</p>
-          <a href="exposicion.html">Exposición</a>
-          <a href="evento.html">Evento</a>
-          <a href="coleccion.html">Colección</a>
-          <p>Información</p>
-          <a href="contacto.html">Contacto</a>
-          <a href="sobre-el-museo.html">Sobre el museo</a>
-          <a href="privacidad.html">Privacidad</a>
-          <a href="mapa-del-sitio.html">Mapa del sitio</a>
-          <p>Perfil</p>
-          <a href="mi-cuenta.html">Mi cuenta</a>
-          <a href="mi-membresia.html">Mi membresía</a>
-          <a href="tarjeta-qr.html">Tarjeta QR de miembro</a>
-          <a href="reactivar.html">Reactivar suscripción</a>
+          <div class="menu-group">
+            <button type="button" class="menu-group__toggle" aria-expanded="false">Visita<img class="nav-chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
+            <div class="menu-group__panel" hidden>
+              <a href="visita.html">Planificá tu visita</a>
+              <a href="ubicacion.html">Ubicación</a>
+              <a href="tour-gratis.html">Tour gratis</a>
+              <a href="mapa-museo.html">Mapa del museo</a>
+              <a href="accesibilidad.html">Accesibilidad en el museo</a>
+            </div>
+          </div><div class="menu-group">
+            <button type="button" class="menu-group__toggle" aria-expanded="false">Miembros<img class="nav-chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
+            <div class="menu-group__panel" hidden>
+              <a href="hazte-miembro.html">Hazte miembro</a>
+              <a href="registro.html">Registro</a>
+              <a href="login.html">Login</a>
+              <a href="contrasena.html">Contraseña</a>
+              <a href="seleccion-membresia.html">Selección de membresía</a>
+            </div>
+          </div><div class="menu-group">
+            <button type="button" class="menu-group__toggle" aria-expanded="false">Explorá el museo<img class="nav-chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
+            <div class="menu-group__panel" hidden>
+              <a href="exposicion.html">Exposición</a>
+              <a href="evento.html">Evento</a>
+              <a href="coleccion.html">Colección</a>
+            </div>
+          </div><div class="menu-group">
+            <button type="button" class="menu-group__toggle" aria-expanded="false">Información<img class="nav-chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
+            <div class="menu-group__panel" hidden>
+              <a href="contacto.html">Contacto</a>
+              <a href="sobre-el-museo.html">Sobre el museo</a>
+              <a href="privacidad.html">Privacidad</a>
+              <a href="mapa-del-sitio.html">Mapa del sitio</a>
+            </div>
+          </div><div class="menu-group">
+            <button type="button" class="menu-group__toggle" aria-expanded="false">Perfil<img class="nav-chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
+            <div class="menu-group__panel" hidden>
+              <a href="mi-cuenta.html">Mi cuenta</a>
+              <a href="mi-membresia.html">Mi membresía</a>
+              <a href="tarjeta-qr.html">Tarjeta QR de miembro</a>
+              <a href="reactivar.html">Reactivar suscripción</a>
+            </div>
+          </div>
           <a href="ticket.html">Ticket</a>
-          <a href="buscar.html">Buscador</a>
-          <div data-account></div>
+          <a href="buscar.html">Buscador</a><div data-account></div>
         </nav>
       </aside>
       <main class="page split">
@@ -173,6 +188,6 @@
         </div>
       </footer>
     </div>
-    <script src="js/site.js?v=4"></script>
+    <script src="js/site.js?v=5"></script>
   </body>
 </html>

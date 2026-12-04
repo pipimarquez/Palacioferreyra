@@ -147,6 +147,17 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeDropdowns();
 });
 
+document.querySelectorAll(".menu-group__toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const group = button.closest(".menu-group");
+    const panel = group.querySelector(".menu-group__panel");
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    group.classList.toggle("is-open", willOpen);
+    button.setAttribute("aria-expanded", String(willOpen));
+  });
+});
+
 document.querySelector("[data-open-menu]")?.addEventListener("click", openMenu);
 document.querySelector("[data-close-menu]")?.addEventListener("click", closeMenu);
 document.querySelector(".menu-overlay")?.addEventListener("click", closeMenu);
