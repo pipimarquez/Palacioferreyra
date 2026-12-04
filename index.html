@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%assets/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/web/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -14,10 +14,209 @@
       href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="css/styles.css" />
     <title>Palacio Ferreyra — Museo Superior de Arte Evita</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="site-header__bar">
+          <a class="site-header__brand" href="index.html" aria-label="Inicio Palacio Ferreyra">
+            <img class="site-header__logo" src="assets/web/logo.svg" alt="Museo Superior de Arte Evita Palacio Ferreyra" />
+          </a>
+          <nav class="site-nav" aria-label="Secciones">
+            <a href="index.html#visita">Visita <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="login.html">Miembros <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="index.html#exposiciones">Explorá el museo <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="index.html#visita">Información <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+          </nav>
+          <div class="site-header__tools">
+            <button type="button" class="icon-btn" aria-label="Buscar">
+              <img src="assets/web/search.svg" alt="" />
+            </button>
+            <a class="icon-btn" href="comprar.html" aria-label="Comprar entradas">
+              <img src="assets/web/ticket.svg" alt="" />
+            </a>
+            <button type="button" class="icon-btn" aria-label="Abrir menú" data-open-menu>
+              <img src="assets/web/menu.svg" alt="" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="menu-overlay"></div>
+      <aside class="menu-panel" aria-hidden="true">
+        <button type="button" class="icon-btn" aria-label="Cerrar menú" data-close-menu>✕</button>
+        <nav>
+          <a href="index.html">Inicio</a>
+          <a href="index.html#visita">Visita</a>
+          <a href="login.html">Miembros</a>
+          <a href="index.html#exposiciones">Explorá el museo</a>
+          <a href="index.html#eventos">Eventos</a>
+          <a href="comprar.html">Comprar entradas</a>
+          <div data-account></div>
+        </nav>
+        <p style="font-size: 12px; line-height: 1.4; color: rgba(12, 26, 30, 0.7)">
+          Demo de mentira: el login y la compra no procesan pagos reales.
+        </p>
+      </aside>
+
+      <main class="page">
+        <section class="web-hero">
+          <div class="web-hero__copy">
+            <h1>Bienvenido al museo superior de arte Evita Palacio Ferreyra</h1>
+            <div class="web-hero__actions">
+              <a class="btn btn--ghost" href="comprar.html">Comprar entrada</a>
+              <a class="btn btn--dark" href="#visita">Planificá tu visita</a>
+            </div>
+          </div>
+          <img
+            class="web-hero__photo"
+            src="assets/web/hero.png"
+            alt="Fachada del Palacio Ferreyra con una escultura amarilla en el jardín"
+          />
+        </section>
+
+        <div class="web-wrap">
+          <div class="web-section__head" id="exposiciones">
+            <h2>Exposiciones</h2>
+            <a href="#exposiciones">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
+          </div>
+          <div class="web-cards">
+            <article class="web-card">
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <img src="assets/web/sculpture.png" alt="" />
+              <div class="web-card__body">
+                <h3>Titulo lo suficientemente largo para ocupar al menos 3 lineas</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas dui id ornare arcu odio ut sem. Cras ornare arcu dui vivamus arcu felis bibendum ut. Porttitor leo a diam.</p>
+              </div>
+              <p class="web-card__time"><span>Duración</span> 1 Min</p>
+            </article>
+            <article class="web-card">
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Nuevo</span></div>
+              <img src="assets/web/sculpture.png" alt="" />
+              <div class="web-card__body">
+                <h3>Titulo</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas dui id ornare arcu odio ut sem. Cras ornare arcu dui vivamus arcu felis bibendum ut. Porttitor leo a diam.</p>
+              </div>
+              <p class="web-card__time"><span>Duración</span> 1 Min</p>
+            </article>
+            <article class="web-card">
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Exposición</span></div>
+              <img src="assets/web/sculpture.png" alt="" />
+              <div class="web-card__body">
+                <h3>Titulo lo suficientemente largo para ocupar 2 lineas</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas dui id ornare arcu odio ut sem. Cras ornare arcu dui vivamus arcu felis bibendum ut. Porttitor leo a diam.</p>
+              </div>
+              <p class="web-card__time"><span>Duración</span> 1 Min</p>
+            </article>
+          </div>
+
+          <div class="web-section__head" id="eventos">
+            <h2>Eventos</h2>
+            <a href="#eventos">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
+          </div>
+          <div class="web-cards web-cards--events">
+            <article class="web-card">
+              <img src="assets/web/sculpture.png" alt="" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <h3>Titulo lo suficientemente largo para ocupar al menos 3 lineas</h3>
+            </article>
+            <article class="web-card">
+              <img src="assets/web/sculpture.png" alt="" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Nuevo</span></div>
+              <h3>Titulo</h3>
+            </article>
+            <article class="web-card">
+              <img src="assets/web/sculpture.png" alt="" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Exposición</span></div>
+              <h3>Titulo lo suficientemente largo para ocupar 2 lineas</h3>
+            </article>
+          </div>
+
+          <section class="web-member" aria-labelledby="miembro-title">
+            <div>
+              <h2 id="miembro-title">Hazte miembro</h2>
+              <p>Disfruta de entradas gratis a exposiciones y eventos exclusivos</p>
+            </div>
+            <img src="assets/web/miembro.png" alt="Visitante en una sala del museo" />
+          </section>
+
+          <div class="web-section__head" id="destacados">
+            <h2>Destacados</h2>
+            <a href="#destacados">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
+          </div>
+          <div class="web-cards web-cards--film">
+            <article class="web-card web-card--film">
+              <img src="assets/web/bordamos.png" alt="¿Bordamos? con Laura Rosales" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <h3>Bordamos</h3>
+            </article>
+            <article class="web-card web-card--film">
+              <img src="assets/web/bordamos.png" alt="¿Bordamos? con Laura Rosales" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <h3>Bordamos</h3>
+            </article>
+            <article class="web-card web-card--film">
+              <img src="assets/web/bordamos.png" alt="¿Bordamos? con Laura Rosales" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <h3>Bordamos</h3>
+            </article>
+          </div>
+
+          <section class="web-visit" id="visita">
+            <h2>Planificá tu visita</h2>
+            <p>
+              Martes a domingo de 10:00 a 17:30. Entrada general $5.000. Los miércoles la entrada es
+              gratuita. Av. Hipólito Yrigoyen 511, Nueva Córdoba.
+            </p>
+            <a class="btn btn--dark" href="comprar.html">Comprar entradas</a>
+          </section>
+        </div>
+
+        <footer class="site-footer">
+          <div class="site-footer__top">
+            <div class="site-footer__identity">
+              <img src="assets/web/logo.svg" alt="" />
+              <p>
+                Av. Hipólito Yrigoyen 511, Córdoba Argentina<br />
+                Martes a domingos y feriados: De 10:00 a 17:30h<br />
+                Entrada gratis los miercoles
+              </p>
+            </div>
+            <form class="site-footer__news" data-newsletter>
+              <p class="site-footer__kicker">Newsletter</p>
+              <h2>Te contamos todas las novedades</h2>
+              <label class="field">
+                <span class="field__label">Correo electrónico</span>
+                <div class="field__control">
+                  <input type="email" name="email" required aria-label="Correo electrónico" />
+                </div>
+              </label>
+              <p class="newsletter__note">Solo enviaremos material del museo no compartiremos tus datos</p>
+              <button class="btn btn--dark" type="submit">Enviar</button>
+            </form>
+          </div>
+          <div class="socials">
+            <a href="#redes" aria-label="Facebook"><img src="assets/web/social-1.svg" alt="" /></a>
+            <a href="#redes" aria-label="Instagram"><img src="assets/web/social-2.svg" alt="" /></a>
+            <a href="#redes" aria-label="TikTok"><img src="assets/web/social-3.svg" alt="" /></a>
+            <a href="#redes" aria-label="X"><img src="assets/web/social-4.svg" alt="" /></a>
+            <a href="#redes" aria-label="WhatsApp"><img src="assets/web/social-5.svg" alt="" /></a>
+            <a href="#redes" aria-label="YouTube"><img src="assets/web/social-6.svg" alt="" /></a>
+            <a href="#redes" aria-label="Telegram"><img src="assets/web/social-7.svg" alt="" /></a>
+          </div>
+          <div class="site-footer__legal">
+            <span>Algunos derechos reservados, Museo superior de arte Evita Palacio Ferreyra</span>
+            <span class="site-footer__links">
+              <a href="index.html#visita">Sobre el museo</a>
+              <a href="mailto:hola@palacioferreyra.com">Contacto</a>
+              <a href="login.html">Privacidad</a>
+            </span>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <script src="js/site.js"></script>
   </body>
 </html>

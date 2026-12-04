@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="assets/web/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Entrar a mi cuenta — Palacio Ferreyra" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Entrar — Palacio Ferreyra</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="demo-banner">Demo · login y compra de mentira · sin pagos reales</div>
+      <header class="site-header">
+        <div class="site-header__bar">
+          <a class="site-header__brand" href="index.html" aria-label="Inicio Palacio Ferreyra">
+            <img class="site-header__logo" src="assets/web/logo.svg" alt="Museo Superior de Arte Evita Palacio Ferreyra" />
+          </a>
+          <nav class="site-nav" aria-label="Secciones">
+            <a href="index.html#visita">Visita <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="login.html">Miembros <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="index.html#exposiciones">Explorá el museo <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="index.html#visita">Información <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+          </nav>
+          <div class="site-header__tools">
+            <a class="icon-btn" href="comprar.html" aria-label="Comprar entradas"><img src="assets/web/ticket.svg" alt="" /></a>
+            <button type="button" class="icon-btn" aria-label="Abrir menú" data-open-menu><img src="assets/web/menu.svg" alt="" /></button>
+          </div>
+        </div>
+      </header>
+      <div class="menu-overlay"></div>
+      <aside class="menu-panel" aria-hidden="true">
+        <button type="button" class="icon-btn" aria-label="Cerrar menú" data-close-menu>✕</button>
+        <nav>
+          <a href="index.html">Inicio</a>
+          <a href="comprar.html">Comprar entradas</a>
+          <div data-account></div>
+        </nav>
+      </aside>
+      <main class="page">
+        <h1 class="page-title">Entrar a mi cuenta</h1>
+        <form class="form-stack" data-login novalidate>
+          <label class="field">
+            <span class="field__label">Correo electrónico</span>
+            <div class="field__control">
+              <input type="email" name="email" autocomplete="email" required />
+            </div>
+          </label>
+          <label class="field">
+            <span class="field__label">Contraseña</span>
+            <div class="field__control">
+              <img src="assets/lock.svg" alt="" width="16" height="16" />
+              <input type="password" name="password" autocomplete="current-password" required />
+              <button type="button" class="field__icon-btn" aria-label="Mostrar contraseña" data-toggle-password>
+                <img src="assets/visibility.svg" alt="" width="16" height="16" />
+              </button>
+            </div>
+            <span class="field__hint" data-password-hint hidden>
+              Debe contener al menos una minúscula, una mayúsculas y un número
+            </span>
+          </label>
+          <div class="alert" data-login-error hidden>Contraseña o correo incorrecto</div>
+          <button class="btn btn--primary btn--block" type="submit">Ingresar</button>
+          <a class="link" href="#olvidaste">¿Olvidaste tu contraseña?</a>
+        </form>
+        <div class="auth-extra">
+          <h2>¿Aún no eres miembro?</h2>
+          <a class="btn btn--dark btn--block" href="comprar.html">Registrarse</a>
+          <p style="font-size: 13px; line-height: 1.45; color: rgba(12, 26, 30, 0.7)">
+            Demo: usá cualquier correo válido y una contraseña con mayúscula, minúscula y número
+            (ej. <code>Museo123</code>). Para forzar error usá <code>error@demo.com</code>.
+          </p>
+        </div>
+      </main>
+    </div>
+    <script src="js/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="assets/web/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Confirmación de entradas — Palacio Ferreyra" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Tus entradas — Palacio Ferreyra</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="demo-banner">Demo · login y compra de mentira · sin pagos reales</div>
+      <header class="site-header">
+        <div class="site-header__bar">
+          <a class="site-header__brand" href="index.html" aria-label="Inicio Palacio Ferreyra">
+            <img class="site-header__logo" src="assets/web/logo.svg" alt="Museo Superior de Arte Evita Palacio Ferreyra" />
+          </a>
+          <nav class="site-nav" aria-label="Secciones">
+            <a href="index.html#visita">Visita <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="login.html">Miembros <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="index.html#exposiciones">Explorá el museo <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <a href="index.html#visita">Información <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+          </nav>
+          <div class="site-header__tools">
+            <a class="icon-btn" href="comprar.html" aria-label="Comprar entradas"><img src="assets/web/ticket.svg" alt="" /></a>
+            <button type="button" class="icon-btn" aria-label="Abrir menú" data-open-menu><img src="assets/web/menu.svg" alt="" /></button>
+          </div>
+        </div>
+      </header>
+      <div class="menu-overlay"></div>
+      <aside class="menu-panel" aria-hidden="true">
+        <button type="button" class="icon-btn" aria-label="Cerrar menú" data-close-menu>✕</button>
+        <nav>
+          <a href="index.html">Inicio</a>
+          <div data-account></div>
+        </nav>
+      </aside>
+      <main class="page">
+        <div class="success" data-confirmation>
+          <h1>Ya tienes tus entradas</h1>
+          <p>Compra de mentira confirmada. Te enviamos el comprobante a <strong data-email>tu correo</strong> (simulado).</p>
+          <div class="ticket-stub">
+            <strong>Palacio Ferreyra</strong>
+            <dl>
+              <dt>Código</dt><dd data-code></dd>
+              <dt>Fecha</dt><dd data-date></dd>
+              <dt>Entradas</dt><dd data-tickets></dd>
+              <dt>Total</dt><dd data-amount></dd>
+              <dt>Pago</dt><dd data-method></dd>
+            </dl>
+          </div>
+          <a class="btn btn--primary btn--block" href="index.html">Volver al inicio</a>
+          <button class="btn btn--dark btn--block" type="button" data-reset>Nueva compra</button>
+        </div>
+      </main>
+    </div>
+    <script src="js/site.js"></script>
+  </body>
+</html>
