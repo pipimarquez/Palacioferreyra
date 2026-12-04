@@ -1551,108 +1551,69 @@ a.web-card:focus-visible {
   max-width: 62ch;
 }
 
-.arrive {
-  width: min(1224px, calc(100% - 32px));
+.visit-grid {
+  width: min(1224px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 48px 0 72px;
+  padding: 72px 0 96px;
 }
 
-.arrive h1 {
-  margin: 8px 0 16px;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.1;
-  font-weight: 700;
-}
-
-.arrive-lead,
-.arrive-copy p,
-.arrive-ways p,
-.arrive-note p {
-  max-width: 52ch;
-  font-size: 16px;
-  line-height: 24px;
-}
-
-.arrive-top {
+.visit-row {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 32px;
-  align-items: start;
+  padding: 72px 0;
+  border-top: 1px solid #000;
 }
 
-.arrive-copy h3,
-.arrive-ways h3 {
-  margin: 0 0 8px;
-  font-size: 24px;
+.visit-row h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 40px);
+  line-height: 1;
   font-weight: 700;
-  line-height: 1.1;
 }
 
-.arrive-copy p,
-.arrive-ways p,
-.arrive-note p {
-  margin: 0 0 12px;
+.visit-row p {
+  margin: 0 0 20px;
+  max-width: 42ch;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.arrive-copy a,
-.arrive-note a:not(.btn) {
+.visit-row a:not(.btn) {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.arrive-map {
-  margin: 0;
-}
-
-.arrive-map iframe {
-  display: block;
-  width: 100%;
-  height: 320px;
-  border: 1px solid #000;
-  background: var(--color-marca-10);
-}
-
-.arrive-map .btn {
-  margin-top: 16px;
-}
-
-.arrive-ways {
-  display: grid;
-  gap: 0 48px;
-}
-
-.arrive-ways section {
-  padding: 0 0 20px;
-  border-bottom: 1px solid #000;
-}
-
-.arrive-lines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-
-.arrive-lines span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  height: 28px;
-  padding: 0 8px;
-  border: 1px solid #000;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.arrive-note .btn {
+.visit-row .btn {
   margin-top: 8px;
 }
 
-@media (min-width: 860px) {
-  .arrive-top,
-  .arrive-ways {
-    grid-template-columns: 1fr 1fr;
+.visit-map {
+  margin: 0 0 40px;
+}
+
+.visit-map iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+  background: var(--color-marca-10);
+}
+
+.visit-ways p strong {
+  font-weight: 700;
+}
+
+@media (min-width: 960px) {
+  .visit-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .visit-row__wide {
+    grid-column: 2 / span 2;
   }
 }
 
