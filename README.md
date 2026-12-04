@@ -2,7 +2,9 @@
 
 Sitio del **Museo Superior de Arte Evita — Palacio Ferreyra** (TFI), en HTML, CSS y un poco de JavaScript. Incluye la home, un login de mentira y la compra de entradas en 4 pasos. No hay pagos reales; el estado queda en `localStorage`.
 
-Versión online: [palacio-ferreyra.vercel.app](https://palacio-ferreyra.vercel.app/)
+Versión online en GitHub Pages: [pipimarquez.github.io/Palacioferreyra](https://pipimarquez.github.io/Palacioferreyra/)
+
+El código está en [github.com/pipimarquez/Palacioferreyra](https://github.com/pipimarquez/Palacioferreyra).
 
 ## Cómo verlo
 

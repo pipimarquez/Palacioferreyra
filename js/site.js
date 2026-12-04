@@ -98,6 +98,36 @@ function renderAccount() {
   slot.innerHTML = `<a href="login.html">Entrar a mi cuenta</a>`;
 }
 
+function closeDropdowns() {
+  document.querySelectorAll(".nav-item.is-open").forEach((item) => {
+    item.classList.remove("is-open");
+    item.querySelector("[data-nav-toggle]")?.setAttribute("aria-expanded", "false");
+    const menu = item.querySelector(".nav-dropdown");
+    if (menu) menu.hidden = true;
+  });
+}
+
+document.querySelectorAll("[data-nav-toggle]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const item = button.closest(".nav-item");
+    const menu = item.querySelector(".nav-dropdown");
+    const willOpen = menu.hidden;
+    closeDropdowns();
+    if (willOpen) {
+      item.classList.add("is-open");
+      button.setAttribute("aria-expanded", "true");
+      menu.hidden = false;
+    }
+  });
+});
+
+document.addEventListener("click", closeDropdowns);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeDropdowns();
+});
+
 document.querySelector("[data-open-menu]")?.addEventListener("click", openMenu);
 document.querySelector("[data-close-menu]")?.addEventListener("click", closeMenu);
 document.querySelector(".menu-overlay")?.addEventListener("click", closeMenu);
@@ -148,93 +178,13 @@ if (checkout) {
   const draft = loadDraft();
   const dates = upcomingDates(6);
   if (!draft.date) draft.date = dates[0].iso;
-  let step = 1;
-
-  checkout.querySelector("form")?.addEventListener("submit", (event) => event.preventDefault());
-
-  const dateGrid = checkout.querySelector("[data-dates]");
   const total = checkout.querySelector("[data-total]");
-  const next = checkout.querySelector("[data-next]");
-  const datosError = checkout.querySelector("[data-datos-error]");
-
-  dateGrid.innerHTML = dates
-    .map(
-      (date) => `
-        <button type="button" class="date-card${draft.date === date.iso ? " is-selected" : ""}" data-date="${date.iso}">
-          <div class="date-card__top">
-            <strong style="text-transform: capitalize">${date.weekday}</strong>
-            <span>${money(5000)}</span>
-          </div>
-          <span>${date.label}</span>
-        </button>`,
-    )
-    .join("");
-
-  dateGrid.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-date]");
-    if (!button) return;
-    draft.date = button.dataset.date;
-    saveDraft(draft);
-    dateGrid.querySelectorAll("[data-date]").forEach((item) => {
-      item.classList.toggle("is-selected", item.dataset.date === draft.date);
-    });
-  });
-
-  checkout.querySelectorAll("[data-ticket]").forEach((button) => {
-    button.addEventListener("click", () => {
-      draft.ticketType = button.dataset.ticket;
-      saveDraft(draft);
-      paint();
-    });
-  });
-
-  checkout.querySelector("[data-minus]")?.addEventListener("click", () => {
-    draft.quantity = Math.max(1, draft.quantity - 1);
-    saveDraft(draft);
-    paint();
-  });
-  checkout.querySelector("[data-plus]")?.addEventListener("click", () => {
-    draft.quantity = Math.min(10, draft.quantity + 1);
-    saveDraft(draft);
-    paint();
-  });
-
-  ["name", "lastName", "email", "phone", "password"].forEach((field) => {
-    const input = checkout.querySelector(`[name="${field}"]`);
-    if (!input) return;
-    input.value = draft[field];
-    input.addEventListener("input", () => {
-      draft[field] = input.value;
-      saveDraft(draft);
-    });
-  });
-
-  checkout.querySelectorAll("[data-method]").forEach((button) => {
-    button.addEventListener("click", () => {
-      draft.method = button.dataset.method;
-      saveDraft(draft);
-      paint();
-    });
-  });
-
-  const titles = ["Elegí la fecha", "Cantidad de entradas", "Datos personales", "Elegí el medio de pago"];
+  const dateGrid = checkout.querySelector("[data-dates]");
 
   function paint() {
-    const title = checkout.querySelector(".page-title");
-    if (title) title.textContent = titles[step - 1];
-    checkout.querySelectorAll("[data-step-panel]").forEach((panel) => {
-      panel.hidden = Number(panel.dataset.stepPanel) !== step;
-    });
-    checkout.querySelectorAll("[data-dot]").forEach((dot) => {
-      const number = Number(dot.dataset.dot);
-      dot.classList.toggle("stepper__dot--current", number === step);
-      dot.classList.toggle("stepper__dot--done", number < step);
-      dot.classList.toggle("stepper__dot--todo", number > step);
-      dot.textContent = number < step ? "✓" : String(number);
-    });
-    checkout.querySelectorAll("[data-line]").forEach((line) => {
-      line.classList.toggle("stepper__line--done", Number(line.dataset.line) < step);
-    });
+    if (total) total.textContent = money(totalFor(draft));
+    const quantity = checkout.querySelector("[data-quantity]");
+    if (quantity) quantity.textContent = String(draft.quantity);
     checkout.querySelectorAll("[data-ticket]").forEach((button) => {
       button.classList.toggle("is-selected", button.dataset.ticket === draft.ticketType);
     });
@@ -244,43 +194,69 @@ if (checkout) {
       const mark = button.querySelector("[data-radio]");
       if (mark) mark.hidden = !pressed;
     });
-    const quantity = checkout.querySelector("[data-quantity]");
-    if (quantity) quantity.textContent = String(draft.quantity);
-    if (total) total.textContent = money(totalFor(draft));
     const note = checkout.querySelector("[data-pay-note]");
     if (note) {
       const destination =
-        draft.method === "mercadopago" ? "mercado pago" : draft.method === "paypal" ? "PayPal" : "el checkout de tarjeta";
-      note.textContent = `En la próxima pantalla cuando confirmes la compra te redirigiremos a ${destination} (simulado).`;
+        draft.method === "mercadopago" ? "Mercado Pago" : draft.method === "paypal" ? "PayPal" : "la pasarela de tarjeta";
+      note.textContent = `Al confirmar te llevamos a ${destination}. Es una compra de mentira, sin pago real.`;
     }
-    if (next) next.textContent = step < 4 ? "Siguiente" : "Confirmar compra";
-    if (datosError && step !== 3) datosError.hidden = true;
   }
 
-  next?.addEventListener("click", () => {
-    if (step === 3) {
-      const complete = ["name", "lastName", "email", "phone", "password"].every((field) => draft[field].trim());
-      if (datosError) datosError.hidden = complete;
-      ["name", "lastName", "email", "phone", "password"].forEach((field) => {
-        const input = checkout.querySelector(`[name="${field}"]`);
-        input?.closest(".field__control")?.classList.toggle("field__control--error", !draft[field].trim());
+  if (dateGrid) {
+    dateGrid.innerHTML = dates
+      .map(
+        (date) => `
+        <button type="button" class="date-card${draft.date === date.iso ? " is-selected" : ""}" data-date="${date.iso}">
+          <div class="date-card__top">
+            <strong style="text-transform: capitalize">${date.weekday}</strong>
+            <span>${money(5000)}</span>
+          </div>
+          <span>${date.label}</span>
+        </button>`,
+      )
+      .join("");
+    dateGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-date]");
+      if (!button) return;
+      draft.date = button.dataset.date;
+      saveDraft(draft);
+      dateGrid.querySelectorAll("[data-date]").forEach((item) => {
+        item.classList.toggle("is-selected", item.dataset.date === draft.date);
       });
-      if (!complete) return;
-    }
-    if (step < 4) {
-      step += 1;
+    });
+  }
+
+  checkout.querySelectorAll("[data-ticket]").forEach((button) => {
+    button.addEventListener("click", () => {
+      draft.ticketType = button.dataset.ticket;
+      saveDraft(draft);
       paint();
+    });
+  });
+  checkout.querySelector("[data-minus]")?.addEventListener("click", () => {
+    draft.quantity = Math.max(1, (Number(draft.quantity) || 1) - 1);
+    saveDraft(draft);
+    paint();
+  });
+  checkout.querySelector("[data-plus]")?.addEventListener("click", () => {
+    draft.quantity = Math.min(10, (Number(draft.quantity) || 1) + 1);
+    saveDraft(draft);
+    paint();
+  });
+  checkout.querySelectorAll("[data-method]").forEach((button) => {
+    button.addEventListener("click", () => {
+      draft.method = button.dataset.method;
+      saveDraft(draft);
+      paint();
+    });
+  });
+
+  checkout.querySelector("[data-next]")?.addEventListener("click", (event) => {
+    if (dateGrid && !draft.date) {
+      event.preventDefault();
       return;
     }
-    localStorage.setItem(
-      USER_KEY,
-      JSON.stringify({
-        email: draft.email,
-        name: [draft.name, draft.lastName].filter(Boolean).join(" "),
-      }),
-    );
     saveDraft(draft);
-    window.location.href = "confirmacion.html";
   });
 
   paint();
@@ -300,6 +276,6 @@ if (confirmation) {
   confirmation.querySelector("[data-method]").textContent = method;
   confirmation.querySelector("[data-reset]")?.addEventListener("click", () => {
     localStorage.removeItem(PURCHASE_KEY);
-    window.location.href = "comprar.html";
+    window.location.href = "fecha.html";
   });
 }

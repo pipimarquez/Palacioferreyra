@@ -876,14 +876,19 @@ p {
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 8px;
     margin-left: auto;
     font-size: 15px;
     font-weight: 600;
   }
 
-  .site-nav a:hover {
+  .site-nav a:hover,
+  .nav-chevron:hover {
     color: var(--color-acento);
+  }
+
+  .site-header__burger {
+    display: none;
   }
 
   .hero {
@@ -1358,5 +1363,121 @@ p {
     grid-template-columns: 382px minmax(0, 676px);
     justify-content: space-between;
     align-items: start;
+  }
+}
+
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-chevron img {
+  width: 10px;
+  height: 6px;
+  transition: transform 160ms ease;
+}
+
+.nav-item.is-open .nav-chevron img {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 70;
+  min-width: 240px;
+  padding: 8px 0;
+  background: #fff;
+  border: 2px solid var(--color-marca);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.nav-dropdown a:hover {
+  background: #f4f1ec;
+  color: var(--color-acento);
+}
+
+.interior {
+  width: min(840px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.interior__kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.interior h1 {
+  margin: 8px 0 16px;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+}
+
+.interior p {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+.interior .btn {
+  margin-top: 24px;
+}
+
+.site-map {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.site-map section {
+  border-top: 1px solid #000;
+  padding-top: 16px;
+}
+
+.site-map h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.site-map ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.site-map a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 800px) {
+  .site-map {
+    grid-template-columns: 1fr 1fr;
   }
 }

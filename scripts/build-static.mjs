@@ -1,18 +1,13 @@
-import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist", { recursive: true });
 
-for (const entry of [
-  "index.html",
-  "login.html",
-  "comprar.html",
-  "confirmacion.html",
-  "css",
-  "js",
-  "assets",
-  ".nojekyll",
-]) {
+for (const name of readdirSync(".")) {
+  if (name.endsWith(".html")) cpSync(name, `dist/${name}`);
+}
+
+for (const entry of ["css", "js", "assets", ".nojekyll"]) {
   cpSync(entry, `dist/${entry}`, { recursive: true });
 }
 

@@ -25,19 +25,76 @@
             <img class="site-header__logo" src="assets/web/logo.svg" alt="Museo Superior de Arte Evita Palacio Ferreyra" />
           </a>
           <nav class="site-nav" aria-label="Secciones">
-            <a href="index.html#visita">Visita <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
-            <a href="login.html">Miembros <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
-            <a href="index.html#exposiciones">Explorá el museo <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
-            <a href="index.html#visita">Información <img src="assets/web/chevron.svg" alt="" width="10" height="6" /></a>
+            <div class="nav-item">
+              <a href="visita.html">Visita</a>
+              <button type="button" class="nav-chevron" data-nav-toggle aria-expanded="false" aria-label="Abrir páginas de Visita">
+                <img src="assets/web/chevron.svg" alt="" width="10" height="6" />
+              </button>
+              <div class="nav-dropdown" hidden>
+                <a href="visita.html">Planificá tu visita</a>
+                <a href="ubicacion.html">Ubicación</a>
+                <a href="tour-gratis.html">Tour gratis</a>
+                <a href="mapa-museo.html">Mapa del museo</a>
+                <a href="accesibilidad.html">Accesibilidad en el museo</a>
+              </div>
+            </div>
+            <div class="nav-item">
+              <a href="hazte-miembro.html">Miembros</a>
+              <button type="button" class="nav-chevron" data-nav-toggle aria-expanded="false" aria-label="Abrir páginas de Miembros">
+                <img src="assets/web/chevron.svg" alt="" width="10" height="6" />
+              </button>
+              <div class="nav-dropdown" hidden>
+                <a href="hazte-miembro.html">Hazte miembro</a>
+                <a href="registro.html">Registro</a>
+                <a href="login.html">Login</a>
+                <a href="contrasena.html">Contraseña</a>
+                <a href="seleccion-membresia.html">Selección de membresía</a>
+              </div>
+            </div>
+            <div class="nav-item">
+              <a href="exposicion.html">Explorá el museo</a>
+              <button type="button" class="nav-chevron" data-nav-toggle aria-expanded="false" aria-label="Abrir páginas de Explorá el museo">
+                <img src="assets/web/chevron.svg" alt="" width="10" height="6" />
+              </button>
+              <div class="nav-dropdown" hidden>
+                <a href="exposicion.html">Exposición</a>
+                <a href="evento.html">Evento</a>
+                <a href="coleccion.html">Colección</a>
+              </div>
+            </div>
+            <div class="nav-item">
+              <a href="sobre-el-museo.html">Información</a>
+              <button type="button" class="nav-chevron" data-nav-toggle aria-expanded="false" aria-label="Abrir páginas de Información">
+                <img src="assets/web/chevron.svg" alt="" width="10" height="6" />
+              </button>
+              <div class="nav-dropdown" hidden>
+                <a href="contacto.html">Contacto</a>
+                <a href="sobre-el-museo.html">Sobre el museo</a>
+                <a href="privacidad.html">Privacidad</a>
+                <a href="mapa-del-sitio.html">Mapa del sitio</a>
+              </div>
+            </div>
+            <div class="nav-item">
+              <a href="mi-cuenta.html">Perfil</a>
+              <button type="button" class="nav-chevron" data-nav-toggle aria-expanded="false" aria-label="Abrir páginas de Perfil">
+                <img src="assets/web/chevron.svg" alt="" width="10" height="6" />
+              </button>
+              <div class="nav-dropdown" hidden>
+                <a href="mi-cuenta.html">Mi cuenta</a>
+                <a href="mi-membresia.html">Mi membresía</a>
+                <a href="tarjeta-qr.html">Tarjeta QR de miembro</a>
+                <a href="reactivar.html">Reactivar suscripción</a>
+              </div>
+            </div>
           </nav>
           <div class="site-header__tools">
-            <button type="button" class="icon-btn" aria-label="Buscar">
+            <a class="icon-btn" href="buscar.html" aria-label="Buscar">
               <img src="assets/web/search.svg" alt="" />
-            </button>
-            <a class="icon-btn" href="comprar.html" aria-label="Comprar entradas">
+            </a>
+            <a class="icon-btn" href="ticket.html" aria-label="Comprar entradas">
               <img src="assets/web/ticket.svg" alt="" />
             </a>
-            <button type="button" class="icon-btn" aria-label="Abrir menú" data-open-menu>
+            <button type="button" class="icon-btn site-header__burger" aria-label="Abrir menú" data-open-menu>
               <img src="assets/web/menu.svg" alt="" />
             </button>
           </div>
@@ -49,16 +106,36 @@
         <button type="button" class="icon-btn" aria-label="Cerrar menú" data-close-menu>✕</button>
         <nav>
           <a href="index.html">Inicio</a>
-          <a href="index.html#visita">Visita</a>
-          <a href="login.html">Miembros</a>
-          <a href="index.html#exposiciones">Explorá el museo</a>
-          <a href="index.html#eventos">Eventos</a>
-          <a href="comprar.html">Comprar entradas</a>
+          <p>Visita</p>
+          <a href="visita.html">Planificá tu visita</a>
+          <a href="ubicacion.html">Ubicación</a>
+          <a href="tour-gratis.html">Tour gratis</a>
+          <a href="mapa-museo.html">Mapa del museo</a>
+          <a href="accesibilidad.html">Accesibilidad en el museo</a>
+          <p>Miembros</p>
+          <a href="hazte-miembro.html">Hazte miembro</a>
+          <a href="registro.html">Registro</a>
+          <a href="login.html">Login</a>
+          <a href="contrasena.html">Contraseña</a>
+          <a href="seleccion-membresia.html">Selección de membresía</a>
+          <p>Explorá el museo</p>
+          <a href="exposicion.html">Exposición</a>
+          <a href="evento.html">Evento</a>
+          <a href="coleccion.html">Colección</a>
+          <p>Información</p>
+          <a href="contacto.html">Contacto</a>
+          <a href="sobre-el-museo.html">Sobre el museo</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="mapa-del-sitio.html">Mapa del sitio</a>
+          <p>Perfil</p>
+          <a href="mi-cuenta.html">Mi cuenta</a>
+          <a href="mi-membresia.html">Mi membresía</a>
+          <a href="tarjeta-qr.html">Tarjeta QR de miembro</a>
+          <a href="reactivar.html">Reactivar suscripción</a>
+          <a href="ticket.html">Ticket</a>
+          <a href="buscar.html">Buscador</a>
           <div data-account></div>
         </nav>
-        <p style="font-size: 12px; line-height: 1.4; color: rgba(12, 26, 30, 0.7)">
-          Demo de mentira: el login y la compra no procesan pagos reales.
-        </p>
       </aside>
 
       <main class="page">
@@ -66,7 +143,7 @@
           <div class="web-hero__copy">
             <h1>Bienvenido al museo superior de arte Evita Palacio Ferreyra</h1>
             <div class="web-hero__actions">
-              <a class="btn btn--ghost" href="comprar.html">Comprar entrada</a>
+              <a class="btn btn--ghost" href="ticket.html">Comprar entrada</a>
               <a class="btn btn--dark" href="#visita">Planificá tu visita</a>
             </div>
           </div>
@@ -170,7 +247,7 @@
               Martes a domingo de 10:00 a 17:30. Entrada general $5.000. Los miércoles la entrada es
               gratuita. Av. Hipólito Yrigoyen 511, Nueva Córdoba.
             </p>
-            <a class="btn btn--dark" href="comprar.html">Comprar entradas</a>
+            <a class="btn btn--dark" href="ticket.html">Comprar entradas</a>
           </section>
         </div>
 
@@ -209,9 +286,9 @@
           <div class="site-footer__legal">
             <span>Algunos derechos reservados, Museo superior de arte Evita Palacio Ferreyra</span>
             <span class="site-footer__links">
-              <a href="index.html#visita">Sobre el museo</a>
-              <a href="mailto:hola@palacioferreyra.com">Contacto</a>
-              <a href="login.html">Privacidad</a>
+              <a href="sobre-el-museo.html">Sobre el museo</a>
+              <a href="contacto.html">Contacto</a>
+              <a href="privacidad.html">Privacidad</a>
             </span>
           </div>
         </footer>
