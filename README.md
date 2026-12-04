@@ -25,4 +25,4 @@ Páginas:
 
 ## Demo de login
 
-Usuario de mentira: `prueba@prueba.com` con contraseña `preba`.
+Usuarios de mentira: `prueba@prueba.com` con contraseña `preba`, y `prueba2@prueba.com` con contraseña `prueba`.

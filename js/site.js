@@ -180,11 +180,16 @@ if (loginForm) {
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const typedEmail = email.value.trim().toLowerCase();
-    const fakeUser = typedEmail === "prueba@prueba.com" && password.value === "preba";
+    const fakeAccounts = {
+      "prueba@prueba.com": { password: "preba", name: "Prueba" },
+      "prueba2@prueba.com": { password: "prueba", name: "Prueba 2" },
+    };
+    const account = fakeAccounts[typedEmail];
+    const fakeUser = account && password.value === account.password;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typedEmail);
     const passwordOk =
       fakeUser || (/[a-z]/.test(password.value) && /[A-Z]/.test(password.value) && /\d/.test(password.value));
-    const forcedError = typedEmail === "error@demo.com" || (typedEmail === "prueba@prueba.com" && !fakeUser);
+    const forcedError = typedEmail === "error@demo.com" || (account && !fakeUser);
     email.closest(".field__control")?.classList.toggle("field__control--error", !emailOk || forcedError);
     password.closest(".field__control")?.classList.toggle("field__control--error", !passwordOk || forcedError);
     if (hint) hint.hidden = passwordOk || password.value.length === 0;
@@ -192,7 +197,7 @@ if (loginForm) {
     if (!emailOk || !passwordOk || forcedError) return;
     localStorage.setItem(
       USER_KEY,
-      JSON.stringify(fakeUser ? { email: "prueba@prueba.com", name: "Prueba" } : { email: email.value.trim() }),
+      JSON.stringify(fakeUser ? { email: typedEmail, name: account.name } : { email: email.value.trim() }),
     );
     window.location.href = "index.html";
   });
