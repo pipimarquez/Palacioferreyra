@@ -137,7 +137,6 @@ const mains = {
           <a class="member-option" href="pago-membresia.html"><span><strong>Amigo del palacio</strong><br>Ideal para un miembro. $85.000 por año</span></a>
           <a class="member-option" href="pago-membresia.html"><span><strong>Familia del palacio</strong><br>Ideal para familias. $85.000 por año</span></a>
           <a class="member-option" href="pago-membresia.html"><span><strong>Círculo Ferreyra</strong><br>Para investigadores, artistas, curadores y mecenas.</span></a>
-          <p>No quiero membresía, pagaré mis entradas cada vez. <a href="ticket.html">Comprar ticket</a></p>
         </div>
         <div class="split__panel"><div class="lofi-shape" aria-hidden="true"></div></div>
       </main>`,
