@@ -101,15 +101,34 @@ function closeMenu() {
   document.querySelector(".menu-panel")?.classList.remove("is-open");
 }
 
+const AUTH_PAGES = ["mi-cuenta.html", "mi-membresia.html", "tarjeta-qr.html", "reactivar.html"];
+
+function onAuthPage() {
+  return AUTH_PAGES.some((name) => location.pathname.endsWith(name));
+}
+
 function renderAccount() {
+  const user = readJson(USER_KEY);
+  const loggedIn = Boolean(user?.email);
+  document.querySelectorAll("[data-auth-nav]").forEach((node) => {
+    node.hidden = !loggedIn;
+    if (!loggedIn) node.classList.remove("is-open");
+  });
+  if (!loggedIn && onAuthPage()) {
+    location.replace("login.html");
+    return;
+  }
   const slot = document.querySelector("[data-account]");
   if (!slot) return;
-  const user = readJson(USER_KEY);
-  if (user?.email) {
+  if (loggedIn) {
     slot.innerHTML = `<button type="button" class="menu-link" data-logout>Cerrar sesión (${user.email})</button>`;
     slot.querySelector("[data-logout]")?.addEventListener("click", () => {
       localStorage.removeItem(USER_KEY);
       closeMenu();
+      if (onAuthPage()) {
+        location.href = "index.html";
+        return;
+      }
       renderAccount();
     });
     return;
@@ -354,11 +373,13 @@ if (checkout) {
 const searchPage = document.querySelector("[data-search]");
 if (searchPage) {
   const catalog = [
-    ["Alejandro", "Descripción sobre la colección", "detalle-exposicion.html"],
-    ["Cine en el museo", "Descripción sobre la colección", "evento.html"],
-    ["El oficio de la belleza", "Exposición temporaria", "detalle-exposicion.html"],
-    ["Bordamos", "Cine en el palacio", "evento.html"],
-    ["Colección permanente", "Arte argentino en el palacio", "coleccion.html"],
+    ["Alejandro", "Colección permanente", "coleccion-alejandro.html"],
+    ["Cine en el palacio", "Exposición en sala", "detalle-exposicion.html"],
+    ["El oficio de la belleza", "Colección permanente", "coleccion-oficio.html"],
+    ["Bordamos", "Cine en el palacio", "destacado-bordamos.html"],
+    ["Colección permanente", "Arte argentino en el palacio", "coleccion-permanente.html"],
+    ["Exposiciones", "Listado de muestras", "exposicion.html"],
+    ["Eventos", "Agenda del museo", "evento.html"],
   ];
   const input = searchPage.querySelector("input");
   const out = searchPage.querySelector("[data-search-out]");

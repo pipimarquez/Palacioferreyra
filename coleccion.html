@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="assets/web/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Colección — Palacio Ferreyra" />
+    <meta name="description" content="Listado de la colección del Palacio Ferreyra" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -46,6 +46,7 @@
                 <a href="exposicion.html">Exposición</a>
                 <a href="evento.html">Evento</a>
                 <a href="coleccion.html">Colección</a>
+                <a href="destacados.html">Destacados</a>
               </div>
             </div>
             <div class="nav-item">
@@ -57,7 +58,7 @@
                 <a href="mapa-del-sitio.html">Mapa del sitio</a>
               </div>
             </div>
-            <div class="nav-item">
+            <div class="nav-item" data-auth-nav hidden>
               <button type="button" class="nav-label" data-nav-toggle aria-expanded="false">Perfil</button><button type="button" class="nav-chevron" data-nav-toggle aria-label="Abrir Perfil"><img src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
               <div class="nav-dropdown" hidden>
                 <a href="mi-cuenta.html">Mi cuenta</a>
@@ -109,6 +110,7 @@
               <a href="exposicion.html">Exposición</a>
               <a href="evento.html">Evento</a>
               <a href="coleccion.html">Colección</a>
+                <a href="destacados.html">Destacados</a>
             </div>
           </div><div class="menu-group">
             <button type="button" class="menu-group__toggle" aria-expanded="false">Información<img class="menu-group__chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
@@ -118,7 +120,7 @@
               <a href="privacidad.html">Privacidad</a>
               <a href="mapa-del-sitio.html">Mapa del sitio</a>
             </div>
-          </div><div class="menu-group">
+          </div><div class="menu-group" data-auth-nav hidden>
             <button type="button" class="menu-group__toggle" aria-expanded="false">Perfil<img class="menu-group__chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
             <div class="menu-group__panel" hidden>
               <a href="mi-cuenta.html">Mi cuenta</a>
@@ -132,9 +134,51 @@
         </nav>
       </aside>
       <main class="page">
-        <section class="band"><div><p class="crumbs"><a href="index.html">Inicio</a> · Colección</p><h1>Colección</h1><p>Arte argentino en las salas históricas del Palacio Ferreyra.</p></div><div class="lofi-shape" aria-hidden="true"></div></section>
-        <p class="section-label">En sala</p>
-        <div class="catalog-4"><a class="plain-card" href="detalle-exposicion.html"><span class="thumb"></span><strong>Nombre</strong><span>Descripción sobre la colección</span></a><a class="plain-card" href="detalle-exposicion.html"><span class="thumb"></span><strong>Nombre</strong><span>Descripción sobre la colección</span></a><a class="plain-card" href="detalle-exposicion.html"><span class="thumb"></span><strong>Nombre</strong><span>Descripción sobre la colección</span></a><a class="plain-card" href="detalle-exposicion.html"><span class="thumb"></span><strong>Nombre</strong><span>Descripción sobre la colección</span></a></div>
+        <div class="web-wrap listing">
+          <p class="crumbs"><a href="index.html">Inicio</a> · Colección</p>
+          <div class="web-section__head">
+            <h2>Colección</h2>
+          </div>
+          <p class="listing__lead">Arte argentino en las salas históricas del Palacio Ferreyra.</p>
+          <div class="web-cards">
+            <a class="web-card" href="coleccion-alejandro.html">
+              <div class="web-card__meta"><span>En sala</span><span class="tag">Colección</span></div>
+              <img src="assets/web/sculpture.png" alt="Pieza de la colección" />
+              <div class="web-card__body">
+                <h3>Alejandro</h3>
+                <p>Pieza de la colección permanente en las salas históricas del Palacio Ferreyra.</p>
+              </div>
+              <p class="web-card__time"><span>Duración</span> Visita libre</p>
+            </a>
+            <a class="web-card" href="coleccion-oficio.html">
+              <div class="web-card__meta"><span>En sala</span><span class="tag">Colección</span></div>
+              <img src="assets/web/sculpture.png" alt="Pieza de la colección" />
+              <div class="web-card__body">
+                <h3>El oficio de la belleza</h3>
+                <p>Recorrido por el oficio y los materiales de la colección permanente.</p>
+              </div>
+              <p class="web-card__time"><span>Duración</span> Visita libre</p>
+            </a>
+            <a class="web-card" href="coleccion-sala.html">
+              <div class="web-card__meta"><span>En sala</span><span class="tag">Colección</span></div>
+              <img src="assets/web/sculpture.png" alt="Pieza de la colección" />
+              <div class="web-card__body">
+                <h3>Sala este</h3>
+                <p>Selección de arte argentino expuesta en la sala este del palacio.</p>
+              </div>
+              <p class="web-card__time"><span>Duración</span> Visita libre</p>
+            </a>
+            <a class="web-card" href="coleccion-permanente.html">
+              <div class="web-card__meta"><span>En sala</span><span class="tag">Colección</span></div>
+              <img src="assets/web/sculpture.png" alt="Pieza de la colección" />
+              <div class="web-card__body">
+                <h3>Colección permanente</h3>
+                <p>La colección permanente recorre arte argentino en las salas históricas del Palacio Ferreyra.</p>
+              </div>
+              <p class="web-card__time"><span>Duración</span> Visita libre</p>
+            </a>
+          </div>
+        </div>
         <footer class="site-footer">
         <div class="site-footer__top">
           <div class="site-footer__identity">
@@ -156,7 +200,8 @@
           <div><h2>Ticket</h2><a href="ticket.html">Ticket</a><a href="fecha.html">Fecha</a><a href="tipo.html">Tipo</a><a href="pago.html">Pasarela de pago</a><a href="confirmacion.html">Confirmación</a></div>
           <div><h2>Visita</h2><a href="visita.html">Planificá tu visita</a><a href="ubicacion.html">Ubicación</a><a href="tour-gratis.html">Tour gratis</a><a href="mapa-museo.html">Mapa del museo</a><a href="accesibilidad.html">Accesibilidad</a></div>
           <div><h2>Miembros</h2><a href="hazte-miembro.html">Hazte miembro</a><a href="registro.html">Registro</a><a href="login.html">Login</a><a href="contrasena.html">Contraseña</a><a href="seleccion-membresia.html">Selección de membresía</a></div>
-          <div><h2>Explorá el museo</h2><a href="exposicion.html">Exposición</a><a href="detalle-exposicion.html">Ficha de exposición</a><a href="evento.html">Evento</a><a href="coleccion.html">Colección</a></div>
+          <div><h2>Explorá el museo</h2><a href="exposicion.html">Exposición</a><a href="detalle-exposicion.html">Ficha de exposición</a><a href="evento.html">Evento</a><a href="coleccion.html">Colección</a>
+                <a href="destacados.html">Destacados</a></div>
           <div><h2>Información</h2><a href="contacto.html">Contacto</a><a href="sobre-el-museo.html">Sobre el museo</a><a href="privacidad.html">Privacidad</a><a href="mapa-del-sitio.html">Mapa del sitio</a></div>
           <div><h2>Perfil</h2><a href="mi-cuenta.html">Mi cuenta</a><a href="mi-membresia.html">Mi membresía</a><a href="tarjeta-qr.html">Tarjeta QR</a><a href="reactivar.html">Reactivar suscripción</a><a href="buscar.html">Buscador</a></div>
         </nav>
@@ -181,6 +226,6 @@
       </footer>
       </main>
     </div>
-    <script src="js/site.js?v=5"></script>
+    <script src="js/site.js?v=6"></script>
   </body>
 </html>

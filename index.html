@@ -51,6 +51,7 @@
                 <a href="exposicion.html">Exposición</a>
                 <a href="evento.html">Evento</a>
                 <a href="coleccion.html">Colección</a>
+                <a href="destacados.html">Destacados</a>
               </div>
             </div>
             <div class="nav-item">
@@ -62,7 +63,7 @@
                 <a href="mapa-del-sitio.html">Mapa del sitio</a>
               </div>
             </div>
-            <div class="nav-item">
+            <div class="nav-item" data-auth-nav hidden>
               <button type="button" class="nav-label" data-nav-toggle aria-expanded="false">Perfil</button><button type="button" class="nav-chevron" data-nav-toggle aria-label="Abrir Perfil"><img src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
               <div class="nav-dropdown" hidden>
                 <a href="mi-cuenta.html">Mi cuenta</a>
@@ -115,6 +116,7 @@
               <a href="exposicion.html">Exposición</a>
               <a href="evento.html">Evento</a>
               <a href="coleccion.html">Colección</a>
+              <a href="destacados.html">Destacados</a>
             </div>
           </div><div class="menu-group">
             <button type="button" class="menu-group__toggle" aria-expanded="false">Información<img class="menu-group__chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
@@ -124,7 +126,7 @@
               <a href="privacidad.html">Privacidad</a>
               <a href="mapa-del-sitio.html">Mapa del sitio</a>
             </div>
-          </div><div class="menu-group">
+          </div><div class="menu-group" data-auth-nav hidden>
             <button type="button" class="menu-group__toggle" aria-expanded="false">Perfil<img class="menu-group__chevron" src="assets/web/chevron.svg" alt="" width="10" height="6" /></button>
             <div class="menu-group__panel" hidden>
               <a href="mi-cuenta.html">Mi cuenta</a>
@@ -157,58 +159,58 @@
         <div class="web-wrap">
           <div class="web-section__head" id="exposiciones">
             <h2>Exposiciones</h2>
-            <a href="#exposiciones">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
+            <a href="exposicion.html">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
           </div>
           <div class="web-cards">
-            <article class="web-card">
+            <a class="web-card" href="detalle-exposicion.html">
               <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
-              <img src="assets/web/sculpture.png" alt="" />
+              <img src="assets/web/sculpture.png" alt="Escultura en sala" />
               <div class="web-card__body">
                 <h3>Titulo lo suficientemente largo para ocupar al menos 3 lineas</h3>
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas dui id ornare arcu odio ut sem. Cras ornare arcu dui vivamus arcu felis bibendum ut. Porttitor leo a diam.</p>
               </div>
               <p class="web-card__time"><span>Duración</span> 1 Min</p>
-            </article>
-            <article class="web-card">
+            </a>
+            <a class="web-card" href="exposicion-nuevo.html">
               <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Nuevo</span></div>
-              <img src="assets/web/sculpture.png" alt="" />
+              <img src="assets/web/sculpture.png" alt="Escultura en sala" />
               <div class="web-card__body">
                 <h3>Titulo</h3>
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas dui id ornare arcu odio ut sem. Cras ornare arcu dui vivamus arcu felis bibendum ut. Porttitor leo a diam.</p>
               </div>
               <p class="web-card__time"><span>Duración</span> 1 Min</p>
-            </article>
-            <article class="web-card">
+            </a>
+            <a class="web-card" href="exposicion-sala.html">
               <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Exposición</span></div>
-              <img src="assets/web/sculpture.png" alt="" />
+              <img src="assets/web/sculpture.png" alt="Escultura en sala" />
               <div class="web-card__body">
                 <h3>Titulo lo suficientemente largo para ocupar 2 lineas</h3>
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas dui id ornare arcu odio ut sem. Cras ornare arcu dui vivamus arcu felis bibendum ut. Porttitor leo a diam.</p>
               </div>
               <p class="web-card__time"><span>Duración</span> 1 Min</p>
-            </article>
+            </a>
           </div>
 
           <div class="web-section__head" id="eventos">
             <h2>Eventos</h2>
-            <a href="#eventos">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
+            <a href="evento.html">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
           </div>
           <div class="web-cards web-cards--events">
-            <article class="web-card">
-              <img src="assets/web/sculpture.png" alt="" />
+            <a class="web-card" href="evento-cine.html">
+              <img src="assets/web/sculpture.png" alt="Actividad en el palacio" />
               <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
               <h3>Titulo lo suficientemente largo para ocupar al menos 3 lineas</h3>
-            </article>
-            <article class="web-card">
-              <img src="assets/web/sculpture.png" alt="" />
+            </a>
+            <a class="web-card" href="evento-nuevo.html">
+              <img src="assets/web/sculpture.png" alt="Actividad en el palacio" />
               <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Nuevo</span></div>
               <h3>Titulo</h3>
-            </article>
-            <article class="web-card">
-              <img src="assets/web/sculpture.png" alt="" />
+            </a>
+            <a class="web-card" href="evento-sala.html">
+              <img src="assets/web/sculpture.png" alt="Actividad en el palacio" />
               <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Exposición</span></div>
               <h3>Titulo lo suficientemente largo para ocupar 2 lineas</h3>
-            </article>
+            </a>
           </div>
 
           <section class="web-member" aria-labelledby="miembro-title">
@@ -221,12 +223,25 @@
 
           <div class="web-section__head" id="destacados">
             <h2>Destacados</h2>
-            <a href="#destacados">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
+            <a href="destacados.html">Todas <img src="assets/arrow-right.svg" alt="" width="16" height="16" /></a>
           </div>
           <div class="web-cards web-cards--film">
-            <article class="web-card web-card--film">
+            <a class="web-card web-card--film" href="destacado-bordamos.html">
               <img src="assets/web/bordamos.png" alt="¿Bordamos? con Laura Rosales" />
               <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <h3>Bordamos</h3>
+            </a>
+            <a class="web-card web-card--film" href="destacado-bordamos-2.html">
+              <img src="assets/web/bordamos.png" alt="¿Bordamos? con Laura Rosales" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <h3>Bordamos</h3>
+            </a>
+            <a class="web-card web-card--film" href="destacado-bordamos-3.html">
+              <img src="assets/web/bordamos.png" alt="¿Bordamos? con Laura Rosales" />
+              <div class="web-card__meta"><span>16. March 2022</span><span class="tag">Cine en el palacio</span></div>
+              <h3>Bordamos</h3>
+            </a>
+          </div>
               <h3>Bordamos</h3>
             </article>
             <article class="web-card web-card--film">
@@ -272,7 +287,7 @@
           <div><h2>Ticket</h2><a href="ticket.html">Ticket</a><a href="fecha.html">Fecha</a><a href="tipo.html">Tipo</a><a href="pago.html">Pasarela de pago</a><a href="confirmacion.html">Confirmación</a></div>
           <div><h2>Visita</h2><a href="visita.html">Planificá tu visita</a><a href="ubicacion.html">Ubicación</a><a href="tour-gratis.html">Tour gratis</a><a href="mapa-museo.html">Mapa del museo</a><a href="accesibilidad.html">Accesibilidad</a></div>
           <div><h2>Miembros</h2><a href="hazte-miembro.html">Hazte miembro</a><a href="registro.html">Registro</a><a href="login.html">Login</a><a href="contrasena.html">Contraseña</a><a href="seleccion-membresia.html">Selección de membresía</a></div>
-          <div><h2>Explorá el museo</h2><a href="exposicion.html">Exposición</a><a href="detalle-exposicion.html">Ficha de exposición</a><a href="evento.html">Evento</a><a href="coleccion.html">Colección</a></div>
+          <div><h2>Explorá el museo</h2><a href="exposicion.html">Exposición</a><a href="detalle-exposicion.html">Ficha de exposición</a><a href="evento.html">Evento</a><a href="coleccion.html">Colección</a><a href="destacados.html">Destacados</a></div>
           <div><h2>Información</h2><a href="contacto.html">Contacto</a><a href="sobre-el-museo.html">Sobre el museo</a><a href="privacidad.html">Privacidad</a><a href="mapa-del-sitio.html">Mapa del sitio</a></div>
           <div><h2>Perfil</h2><a href="mi-cuenta.html">Mi cuenta</a><a href="mi-membresia.html">Mi membresía</a><a href="tarjeta-qr.html">Tarjeta QR</a><a href="reactivar.html">Reactivar suscripción</a><a href="buscar.html">Buscador</a></div>
         </nav>
@@ -297,6 +312,6 @@
       </footer>
       </main>
     </div>
-    <script src="js/site.js?v=5"></script>
+    <script src="js/site.js?v=6"></script>
   </body>
 </html>
