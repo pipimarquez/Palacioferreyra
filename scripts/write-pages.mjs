@@ -174,7 +174,6 @@ const footer = `<footer class="site-footer">
             <a href="sobre-el-museo.html">Sobre el museo</a>
             <a href="contacto.html">Contacto</a>
             <a href="privacidad.html">Privacidad</a>
-            <a href="mapa-del-sitio.html">Mapa del sitio</a>
           </span>
         </div>
       </footer>`;
