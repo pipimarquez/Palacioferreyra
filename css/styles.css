@@ -1562,7 +1562,6 @@ a.web-card:focus-visible {
   grid-template-columns: 1fr;
   gap: 32px;
   padding: 72px 0;
-  border-top: 1px solid #000;
 }
 
 .visit-row h2 {
