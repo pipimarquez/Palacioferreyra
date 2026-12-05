@@ -373,13 +373,16 @@ if (checkout) {
 const searchPage = document.querySelector("[data-search]");
 if (searchPage) {
   const catalog = [
-    ["Alejandro", "Colección permanente", "coleccion-alejandro.html"],
-    ["Cine en el palacio", "Exposición en sala", "detalle-exposicion.html"],
-    ["El oficio de la belleza", "Colección permanente", "coleccion-oficio.html"],
-    ["Bordamos", "Cine en el palacio", "destacado-bordamos.html"],
-    ["Colección permanente", "Arte argentino en el palacio", "coleccion-permanente.html"],
-    ["Exposiciones", "Listado de muestras", "exposicion.html"],
+    ["Colección de arte de la Provincia de Córdoba", "Patrimonio provincial", "coleccion-provincia.html"],
+    ["Colección de esculturas", "Patrimonio provincial", "coleccion-esculturas.html"],
+    ["Club Inkógnito", "Dibujo · 9 de diciembre", "evento-club-inkognito.html"],
+    ["Argentina x Mondongo", "Inauguración", "evento-argentina-mondongo.html"],
+    ["Las calaveras escondidas de Mondongo", "Detalle de obra", "destacado-calaveras-mondongo.html"],
+    ["Manos anónimas", "Carlos Alonso", "destacado-manos-anonimas.html"],
+    ["Las cuatro estaciones", "José Malanca", "destacado-cuatro-estaciones.html"],
+    ["Exposiciones", "Hasta el 1 de marzo de 2027", "exposicion.html"],
     ["Eventos", "Agenda del museo", "evento.html"],
+    ["Colección", "Patrimonio y colecciones invitadas", "coleccion.html"],
   ];
   const input = searchPage.querySelector("input");
   const out = searchPage.querySelector("[data-search-out]");
