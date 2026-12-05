@@ -1600,14 +1600,6 @@ a.web-card:focus-visible {
   font-weight: 700;
 }
 
-.visit-hero {
-  display: block;
-  width: min(1224px, calc(100% - 32px));
-  height: min(52vw, 520px);
-  margin: 0 auto;
-  object-fit: cover;
-}
-
 .malba-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -1644,8 +1636,8 @@ a.web-card:focus-visible {
 .map-full {
   display: block;
   width: 100%;
-  height: min(70vh, 640px);
-  min-height: 420px;
+  height: 480px;
+  margin: 0;
   border: 0;
   background: var(--color-marca-10);
 }
