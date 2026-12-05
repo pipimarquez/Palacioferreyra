@@ -1639,11 +1639,11 @@ a.web-card:focus-visible {
   text-underline-offset: 3px;
 }
 
-.malba-span iframe {
+.map-full {
   display: block;
   width: 100%;
-  height: 460px;
-  margin-bottom: 32px;
+  height: min(70vh, 640px);
+  min-height: 420px;
   border: 0;
   background: var(--color-marca-10);
 }
