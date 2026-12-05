@@ -1204,10 +1204,12 @@ a.web-card:focus-visible {
 }
 
 .band .type-card {
-  width: min(100%, 280px);
-  height: 220px;
+  width: min(100%, 320px);
+  height: 180px;
   aspect-ratio: auto;
-  justify-self: end;
+  justify-self: start;
+  background: #cfc6b8;
+  color: #0c1a1e;
 }
 
 .detail-sources {
@@ -1784,11 +1786,11 @@ a.web-card:focus-visible {
 .band {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
-  align-items: end;
+  gap: 32px;
+  align-items: center;
   background: #111;
   color: #fff;
-  padding: 40px 20px 48px;
+  padding: 56px max(20px, calc((100vw - 1120px) / 2)) 64px;
 }
 
 .band h1 {
@@ -2048,6 +2050,10 @@ a.web-card:focus-visible {
   .split,
   .account {
     grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .band .type-card {
+    justify-self: end;
   }
 
   .split__panel,
