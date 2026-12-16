@@ -2,31 +2,34 @@ html,
 body {
   margin: 0;
   height: 100%;
+  overflow: hidden;
   background: #1a1614;
   color: #f3ece4;
   font-family: "Raleway", sans-serif;
 }
 
 .desk {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 16px 16px 20px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 12px 16px 10px;
   background:
     radial-gradient(ellipse at 50% 42%, #3a312b 0%, #1a1614 62%);
 }
 
 .book-slot {
-  width: min(96vw, calc((100vh - 170px) * 1190 / 842));
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 #book {
-  width: 100%;
-  height: 100%;
+  flex: 0 0 auto;
 }
 
 .page {
@@ -44,9 +47,20 @@ body {
   -webkit-user-drag: none;
 }
 
+.revista-controls {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  background: #1a1614;
+}
+
 .revista-switch {
   position: relative;
-  z-index: 2;
+  z-index: 30;
   display: flex;
   gap: 18px;
 }
@@ -65,7 +79,7 @@ body {
 
 .revista-nav {
   position: relative;
-  z-index: 2;
+  z-index: 30;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -106,7 +120,7 @@ body {
 .sft__wrapper {
   position: relative;
   width: 100%;
-  height: auto;
+  height: 100%;
   box-sizing: border-box;
 }
 

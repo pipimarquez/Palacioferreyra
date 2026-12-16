@@ -32,18 +32,36 @@ function update() {
   next.disabled = current >= total - 1;
 }
 
+const slot = document.querySelector(".book-slot");
+
+function fitBook() {
+  const ratio = 1190 / 842;
+  const availW = slot.clientWidth;
+  const availH = slot.clientHeight;
+  let width = availH * ratio;
+  let height = availH;
+  if (width > availW) {
+    width = availW;
+    height = availW / ratio;
+  }
+  book.style.width = `${Math.floor(width)}px`;
+  book.style.height = `${Math.floor(height)}px`;
+}
+
+fitBook();
+
 const pageFlip = new St.PageFlip(book, {
   width: 595,
   height: 842,
   size: "stretch",
-  minWidth: 280,
-  maxWidth: 640,
-  minHeight: 396,
-  maxHeight: 900,
+  minWidth: 200,
+  maxWidth: 2000,
+  minHeight: 280,
+  maxHeight: 2000,
   drawShadow: true,
-  flippingTime: 1400,
+  flippingTime: 1000,
   usePortrait: true,
-  autoSize: true,
+  autoSize: false,
   maxShadowOpacity: 0.35,
   showCover: true,
   mobileScrollSupport: false,
@@ -57,8 +75,26 @@ pageFlip.on("flip", update);
 pageFlip.on("changeOrientation", update);
 update();
 
-prev.addEventListener("click", () => pageFlip.flipPrev());
-next.addEventListener("click", () => pageFlip.flipNext());
+function turn(step) {
+  if (step > 0) pageFlip.flipNext();
+  else pageFlip.flipPrev();
+}
+
+prev.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  turn(-1);
+});
+next.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  turn(1);
+});
+
+window.addEventListener("resize", () => {
+  fitBook();
+  pageFlip.update();
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") pageFlip.flipNext();
