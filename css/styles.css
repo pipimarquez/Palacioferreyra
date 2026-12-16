@@ -1691,6 +1691,39 @@ a.web-card:focus-visible {
   margin-top: 24px;
 }
 
+.brand-manual {
+  margin-top: 56px;
+}
+
+.brand-manual__stage {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1191 / 1684;
+  margin-top: 16px;
+  background: #111;
+}
+
+.brand-manual__stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.brand-manual__stage img.is-on {
+  opacity: 1;
+}
+
+.brand-manual__count {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
 .site-map {
   display: grid;
   gap: 24px;
