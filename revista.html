@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revista — Palacio Ferreyra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/revista.css" />
+  </head>
+  <body class="revista-body">
+    <div data-revista data-pages='["assets/revista/hojas/01.png","assets/revista/hojas/02.png","assets/revista/hojas/03.png","assets/revista/hojas/04.png","assets/revista/hojas/05.png","assets/revista/hojas/06.png","assets/revista/hojas/07.png","assets/revista/hojas/08.png","assets/revista/hojas/09.png","assets/revista/hojas/10.png","assets/revista/hojas/11.png","assets/revista/hojas/12.png","assets/revista/hojas/13.png","assets/revista/hojas/14.png","assets/revista/hojas/15.png","assets/revista/hojas/16.png","assets/revista/hojas/17.png","assets/revista/hojas/18.png","assets/revista/hojas/19.png","assets/revista/hojas/20.png","assets/revista/hojas/21.png","assets/revista/hojas/22.png","assets/revista/hojas/23.png","assets/revista/hojas/24.png","assets/revista/hojas/25.png"]'>
+      <header class="revista-bar">
+        <a href="presentacion.html">Volver</a>
+        <h1>Revista</h1>
+        <span data-count></span>
+      </header>
+      <div class="revista-stage">
+        <button class="revista-turn" type="button" data-prev aria-label="Hoja anterior">‹</button>
+        <div class="revista-leaf" data-sheet>
+          <img alt="" />
+          <button class="revista-hot revista-hot--prev" type="button" data-prev aria-label="Hoja anterior"></button>
+          <button class="revista-hot revista-hot--next" type="button" data-next aria-label="Hoja siguiente"></button>
+        </div>
+        <button class="revista-turn" type="button" data-next aria-label="Hoja siguiente">›</button>
+      </div>
+      <p class="revista-status">Pasá la hoja con las flechas, el clic o el dedo.</p>
+    </div>
+    <script src="js/revista.js"></script>
+  </body>
+</html>
