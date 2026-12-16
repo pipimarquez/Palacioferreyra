@@ -1,58 +1,65 @@
-const root = document.querySelector("[data-revista]");
-const pages = JSON.parse(root.dataset.pages);
-const sheet = root.querySelector("[data-sheet]");
-const count = root.querySelector("[data-count]");
-const prevButtons = root.querySelectorAll("[data-prev]");
-const nextButtons = root.querySelectorAll("[data-next]");
-let index = 0;
-let busy = false;
+const pages = Array.from({ length: 30 }, (_, index) => {
+  const number = String(index + 1).padStart(2, "0");
+  return `assets/revista/hojas/${number}.jpg`;
+});
 
-function paint() {
-  sheet.querySelector("img").src = pages[index];
-  count.textContent = `${index + 1} / ${pages.length}`;
-  prevButtons.forEach((button) => {
-    button.disabled = index === 0;
-  });
-  nextButtons.forEach((button) => {
-    button.disabled = index === pages.length - 1;
-  });
+const book = document.querySelector("#book");
+const count = document.querySelector("[data-count]");
+const prev = document.querySelector("[data-prev]");
+const next = document.querySelector("[data-next]");
+
+pages.forEach((src) => {
+  const page = document.createElement("div");
+  page.className = "page";
+  const image = document.createElement("img");
+  image.src = src;
+  image.alt = "";
+  page.appendChild(image);
+  book.appendChild(page);
+});
+
+function update() {
+  const current = pageFlip.getCurrentPageIndex();
+  const total = pageFlip.getPageCount();
+  const orientation = pageFlip.getOrientation();
+  if (orientation === "portrait" || current === 0 || current >= total - 1) {
+    count.textContent = `${current + 1} / ${total}`;
+  } else {
+    count.textContent = `${current + 1}–${Math.min(current + 2, total)} / ${total}`;
+  }
+  prev.disabled = current <= 0;
+  next.disabled = current >= total - 1;
 }
 
-function turn(step) {
-  const next = index + step;
-  if (busy || next < 0 || next >= pages.length) return;
-  busy = true;
-  const flip = document.createElement("div");
-  flip.className = "revista-flip";
-  flip.innerHTML = `<img alt="" src="${pages[index]}" /><img class="is-back" alt="" src="${pages[next]}" />`;
-  const motion = step < 0 ? "page-turn-back" : "page-turn";
-  if (step < 0) flip.style.transformOrigin = "right center";
-  sheet.appendChild(flip);
-  flip.style.animation = `${motion} 700ms cubic-bezier(0.4, 0.05, 0.2, 1) forwards`;
-  window.setTimeout(() => {
-    index = next;
-    flip.remove();
-    paint();
-    busy = false;
-  }, 700);
-}
-
-prevButtons.forEach((button) => button.addEventListener("click", () => turn(-1)));
-nextButtons.forEach((button) => button.addEventListener("click", () => turn(1)));
-
-let startX = 0;
-sheet.addEventListener("pointerdown", (event) => {
-  startX = event.clientX;
+const pageFlip = new St.PageFlip(book, {
+  width: 595,
+  height: 842,
+  size: "stretch",
+  minWidth: 280,
+  maxWidth: 640,
+  minHeight: 396,
+  maxHeight: 900,
+  drawShadow: true,
+  flippingTime: 1400,
+  usePortrait: true,
+  autoSize: true,
+  maxShadowOpacity: 0.35,
+  showCover: true,
+  mobileScrollSupport: false,
+  swipeDistance: 28,
+  showPageCorners: true,
+  disableFlipByClick: false,
 });
-sheet.addEventListener("pointerup", (event) => {
-  const delta = event.clientX - startX;
-  if (Math.abs(delta) < 40) return;
-  turn(delta < 0 ? 1 : -1);
-});
+
+pageFlip.loadFromHTML(book.querySelectorAll(".page"));
+pageFlip.on("flip", update);
+pageFlip.on("changeOrientation", update);
+update();
+
+prev.addEventListener("click", () => pageFlip.flipPrev());
+next.addEventListener("click", () => pageFlip.flipNext());
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowRight") turn(1);
-  if (event.key === "ArrowLeft") turn(-1);
+  if (event.key === "ArrowRight") pageFlip.flipNext();
+  if (event.key === "ArrowLeft") pageFlip.flipPrev();
 });
-
-paint();
