@@ -33,9 +33,11 @@ function update() {
 }
 
 const slot = document.querySelector(".book-slot");
+const pageRatio = Number(book.dataset.ratio) || 1190 / 842;
+const singlePage = book.dataset.single === "true";
 
 function fitBook() {
-  const ratio = 1190 / 842;
+  const ratio = pageRatio;
   const availW = slot.clientWidth;
   const availH = slot.clientHeight;
   let width = availH * ratio;
@@ -51,12 +53,12 @@ function fitBook() {
 fitBook();
 
 const pageFlip = new St.PageFlip(book, {
-  width: 595,
-  height: 842,
+  width: singlePage ? 1684 : 595,
+  height: singlePage ? 1192 : 842,
   size: "stretch",
-  minWidth: 200,
-  maxWidth: 2000,
-  minHeight: 280,
+  minWidth: singlePage ? 4000 : 200,
+  maxWidth: 2400,
+  minHeight: singlePage ? 200 : 280,
   maxHeight: 2000,
   drawShadow: true,
   flippingTime: 1000,
@@ -70,7 +72,12 @@ const pageFlip = new St.PageFlip(book, {
   disableFlipByClick: false,
 });
 
+book.style.minWidth = "0px";
+book.style.minHeight = "0px";
+fitBook();
+
 pageFlip.loadFromHTML(book.querySelectorAll(".page"));
+pageFlip.update();
 pageFlip.on("flip", update);
 pageFlip.on("changeOrientation", update);
 update();
@@ -92,6 +99,8 @@ next.addEventListener("click", (event) => {
 });
 
 window.addEventListener("resize", () => {
+  book.style.minWidth = "0px";
+  book.style.minHeight = "0px";
   fitBook();
   pageFlip.update();
 });
