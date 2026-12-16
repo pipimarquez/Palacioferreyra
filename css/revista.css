@@ -44,6 +44,23 @@ body {
   -webkit-user-drag: none;
 }
 
+.revista-switch {
+  display: flex;
+  gap: 18px;
+}
+
+.revista-switch a {
+  color: rgba(243, 236, 228, 0.55);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.revista-switch a[aria-current="page"] {
+  color: #f3ece4;
+}
+
 .revista-nav {
   display: flex;
   align-items: center;

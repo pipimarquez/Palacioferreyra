@@ -1,9 +1,10 @@
-const pages = Array.from({ length: 30 }, (_, index) => {
-  const number = String(index + 1).padStart(2, "0");
-  return `assets/revista/hojas/${number}.jpg`;
-});
-
 const book = document.querySelector("#book");
+const folder = book.dataset.folder;
+const totalPages = Number(book.dataset.pages);
+const pages = Array.from({ length: totalPages }, (_, index) => {
+  const number = String(index + 1).padStart(2, "0");
+  return `${folder}/${number}.jpg`;
+});
 const count = document.querySelector("[data-count]");
 const prev = document.querySelector("[data-prev]");
 const next = document.querySelector("[data-next]");

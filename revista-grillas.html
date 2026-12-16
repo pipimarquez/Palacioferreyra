@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revista con grillas — Museo Evita Palacio Ferreyra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/revista.css" />
+  </head>
+  <body>
+    <main class="desk">
+      <div class="book-slot">
+        <div id="book" data-folder="assets/revista/grillas" data-pages="28"></div>
+      </div>
+      <nav class="revista-switch" aria-label="Revistas">
+        <a href="revista.html">Revista</a>
+        <a href="revista-grillas.html" aria-current="page">Con grillas</a>
+      </nav>
+      <div class="revista-nav">
+        <button type="button" data-prev aria-label="Hoja anterior">‹</button>
+        <span data-count></span>
+        <button type="button" data-next aria-label="Hoja siguiente">›</button>
+      </div>
+    </main>
+    <script src="js/page-flip.browser.js"></script>
+    <script src="js/revista.js"></script>
+  </body>
+</html>
