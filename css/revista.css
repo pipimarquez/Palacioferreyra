@@ -9,20 +9,19 @@ body {
 
 .desk {
   min-height: 100vh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  padding: 24px 16px 32px;
+  gap: 14px;
+  padding: 16px 16px 20px;
   background:
     radial-gradient(ellipse at 50% 42%, #3a312b 0%, #1a1614 62%);
 }
 
 .book-slot {
-  width: min(96vw, 1180px);
-  height: min(78vh, 820px);
-  overflow: hidden;
+  width: min(96vw, calc((100vh - 170px) * 1190 / 842));
 }
 
 #book {
@@ -107,8 +106,7 @@ body {
 .sft__wrapper {
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  height: auto;
   box-sizing: border-box;
 }
 
