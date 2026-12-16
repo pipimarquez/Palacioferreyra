@@ -114,6 +114,30 @@ body {
   letter-spacing: 0.08em;
 }
 
+.deck {
+  position: relative;
+  flex: 0 0 auto;
+  background: #111;
+  overflow: hidden;
+}
+
+.deck-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.deck-slide.is-on {
+  opacity: 1;
+}
+
 .stf__parent {
   position: relative;
   display: block;
