@@ -1691,6 +1691,58 @@ a.web-card:focus-visible {
   margin-top: 24px;
 }
 
+.downloads {
+  display: grid;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.download-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid #000;
+}
+
+.download-card img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background: #f3f0ea;
+}
+
+.download-card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.download-card p {
+  margin: 0;
+}
+
+.download-card .btn {
+  margin-top: 16px;
+}
+
+.download-card--wide {
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+}
+
+.download-card--wide img {
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .download-card,
+  .download-card--wide {
+    grid-template-columns: 1fr;
+  }
+}
+
 .site-map {
   display: grid;
   gap: 24px;
