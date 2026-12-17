@@ -1736,6 +1736,10 @@ a.web-card:focus-visible {
   background: transparent;
 }
 
+.download-card--file {
+  grid-template-columns: 1fr;
+}
+
 @media (max-width: 640px) {
   .download-card,
   .download-card--wide {
