@@ -17,7 +17,7 @@ printed.forEach((page, slide) => {
 const slides = Array.from({ length: total }, (_, slide) => {
   const image = document.createElement("img");
   const number = String(slide + 1).padStart(2, "0");
-  image.src = `${folder}/${number}.jpg`;
+  image.src = `${folder}/${number}.jpg?v=5`;
   image.alt = printed[slide] == null
     ? "Contratapa del manual de marca"
     : `Página ${printed[slide]} del manual de marca`;
