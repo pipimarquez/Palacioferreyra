@@ -114,6 +114,84 @@ body {
   letter-spacing: 0.08em;
 }
 
+.deck {
+  position: relative;
+  flex: 0 0 auto;
+  background: #111;
+  overflow: hidden;
+}
+
+.deck-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.deck-slide.is-on {
+  opacity: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-jump input {
+  width: 64px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3ece4;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.page-jump input:focus-visible {
+  outline: 2px solid #f3ece4;
+  outline-offset: 2px;
+}
+
+.index-map {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.index-map[hidden] {
+  display: none;
+}
+
+.index-map button {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.index-map button:hover,
+.index-map button:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
 .stf__parent {
   position: relative;
   display: block;
