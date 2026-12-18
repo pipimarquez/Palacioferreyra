@@ -239,7 +239,7 @@ p {
 }
 
 .site-header__logo {
-  width: min(238px, 68vw);
+  width: min(168px, 52vw);
   height: auto;
 }
 
@@ -1328,7 +1328,7 @@ a.web-card:focus-visible {
 }
 
 .site-footer__identity img {
-  width: min(359px, 100%);
+  width: min(220px, 70%);
   height: auto;
   margin: 0 0 24px;
 }
